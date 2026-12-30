@@ -1,0 +1,5 @@
+cpu rs:camera2 19.5%
+cpu rs:camera 29.1%
+cpu vio_guard 4.2%
+cpu run_subscribe_msckf 32.1%
+errors: 0

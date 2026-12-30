@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+from drone_three_px4_bridge.bridge_node import main
+main()

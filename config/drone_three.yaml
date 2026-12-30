@@ -1,0 +1,71 @@
+# drone_three – airframe, mass model and feature switches.
+# Frame convention: body FLU (x forward, y left, z up), base_link origin = centre of the main plate.
+# Tags: [SPEC] user specification | [VENDOR] datasheet value, re-verify | [ASSUMED] placeholder – MUST be replaced by measurement
+# No flight-performance claim (thrust-to-weight, max speed) is derived from these numbers.
+
+feature_switches:            # Level 14 – read by bringup/launch in later levels
+  use_front_camera: true
+  use_rear_camera: false            # [drone_1.5.2] OFF by default; run_drone.sh REAR=1 starts the rear D435 and turns this on in the run-time copy
+  use_downward_tof: true
+  use_ultrasonic: false             # [USER 2026-11-27] front + rear MB1242 sonar on the Q6A I2C bus
+  use_vio: true
+  use_3d_mapping: true
+  use_2d_mapping: true
+  use_dynamic_obstacle_avoidance: true
+  use_glass_detection: false        # [USER 2026-12-16 'disable the glass detection in ml and ultrasonic'] was true. glass_node is not launched (glass.launch.py); depth-only mapping + MPPI avoid obstacles. Glass is then NOT detected
+
+# RealSense device per camera position [USER 2026-11-10]: front = D435i (IMU used by VIO), rear = D435 (NO IMU).
+# Read by the URDF (no rear IMU frame), scripts/generate_model.py (no rear IMU sensor) and scripts/generate_bridge_config.py (no /rear_camera/imu).
+# D435 and D435i share size and (within a few grams) mass [VENDOR], so components.d435i is used for both bodies.
+camera_devices:
+  front_camera: {model: D435i, has_imu: true}
+  rear_camera:  {model: D435,  has_imu: false}
+
+# Companion computer (corrected 2026-11-03: the SPEC said Jetson Orin NX; the user states the SBC is a Radxa Dragon Q6A, 12 GB).
+companion_computer:
+  model: Radxa Dragon Q6A        # [USER-STATED]
+  ram_gb: 12                     # [USER-STATED]
+  soc: Qualcomm QCS6490          # [USER NOTES] ~/openhd_q6a_build_plan.md
+  os_plan: Radxa OS (Ubuntu 24.04, vendor 6.8 kernel)   # [USER NOTES]; ROS 2 Jazzy availability on it is UNVERIFIED
+  arch: aarch64
+  cuda: false                    # no NVIDIA GPU: no CUDA/TensorRT/nvblox anywhere in the onboard stack
+  # UNVERIFIED (from memory, confirm on the board): 8-core CPU, ~12 TOPS Hexagon NPU, USB 3 port count/bandwidth for two D435i
+
+airframe:
+  name: drone_three
+  type: F450-style quad-X                     # [SPEC]
+  motor_diagonal_m: 0.520                     # [SPEC] interpreted as motor-to-motor diagonal (frame drawing not available)
+  motor_radius_from_center_m: 0.260           # derived = diagonal / 2, checked by tests
+  propeller_diameter_m: 0.254                 # [ASSUMED] 10 inch
+  tip_to_tip_m: 0.560                         # [USER 2026-12-28] 560 mm tip to tip incl. props - used ONLY to draw the drone in RViz (frame_marker_node); no planner reads it. Replace with the SDF.
+  propeller_height_above_arm_m: 0.047         # [ASSUMED]
+  # PX4 quad-X motor order (FRD view): M1 front-right CCW, M2 rear-left CCW, M3 front-left CW, M4 rear-right CW.
+  # Position given in FLU: sx = +1 front / -1 rear, sy = +1 left / -1 right.
+  motors:
+    - {id: 1, name: front_right, sx: 1,  sy: -1, spin: ccw}
+    - {id: 2, name: rear_left,   sx: -1, sy: 1,  spin: ccw}
+    - {id: 3, name: front_left,  sx: 1,  sy: 1,  spin: cw}
+    - {id: 4, name: rear_right,  sx: -1, sy: -1, spin: cw}
+
+# Component masses [kg] and sizes [m]; every component becomes its own URDF link with its own inertia.
+components:
+  center_plates:  {mass: 0.150, size: [0.110, 0.110, 0.045], origin: [0.0, 0.0, 0.0]}                 # [ASSUMED] plates + PDB
+  arm:            {mass: 0.060, width: 0.020, height: 0.020}                                          # [ASSUMED] each (x4)
+  motor:          {mass: 0.072, radius: 0.014, height: 0.032}                                         # [ASSUMED] each (x4)
+  esc:            {mass: 0.025, size: [0.045, 0.025, 0.010], radial_fraction: 0.55, z: 0.015}        # [ASSUMED] each (x4)
+  propeller:      {mass: 0.013, thickness: 0.003}                                                     # [ASSUMED] each (x4)
+  landing_leg:    {mass: 0.020, size: [0.012, 0.012, 0.170], radius_from_center: 0.150}               # [ASSUMED] each (x4); foot is 0.17 m below base_link
+  battery:        {mass: 0.480, size: [0.138, 0.046, 0.034], origin: [0.0, 0.0, -0.0645]}             # [ASSUMED] 4S 5000 mAh placeholder
+  pixhawk_6x:     {mass: 0.065, size: [0.080, 0.060, 0.020], origin: [0.0, 0.0, 0.0325]}              # [ASSUMED] board + base; imu_link inside
+  sbc_radxa_q6a:  {mass: 0.060, size: [0.085, 0.056, 0.025], origin: [0.0, 0.0, 0.0750]}              # [ASSUMED] mass incl. heatsink (weigh it); size = Pi-sized ~85 x 56 mm from the user's notes, height incl. heatsink assumed
+  d435i:          {mass: 0.072, size: [0.025, 0.090, 0.025]}                                          # [VENDOR] ~72 g each; re-verify
+  downward_tof:   {mass: 0.005, size: [0.020, 0.012, 0.004]}                                          # [ASSUMED] model TBD
+  front_sonar:    {mass: 0.006, size: [0.022, 0.020, 0.016]}                                          # [ASSUMED] MB1242 mass/size NOT read from the datasheet; weigh it. Same part as rear_sonar
+  rear_sonar:     {mass: 0.006, size: [0.022, 0.020, 0.016]}                                          # [ASSUMED] see front_sonar
+
+# Physical envelope derived by the tests, used by later planners (inflation radius must come from here, not be re-typed):
+#   footprint_radius = motor_radius_from_center + propeller_diameter / 2  = 0.387 m
+
+simulation_only_notes:
+  - "Visual geometry is primitive shapes, not CAD meshes."
+  - "Collision geometry is added in Level 2 together with the Gazebo model."

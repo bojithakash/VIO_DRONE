@@ -1,0 +1,22 @@
+[WARN] [ros2bag]: Positional "topics" argument deprecated. Please use optional "--topics" argument instead.
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1797419103.377592704] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1797419103.377603504] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1797419103.381834752] [rosbag2_recorder]: Starting recording to 'bags/motion2'
+[INFO] [1797419103.385027704] [rosbag2_recorder]: Listening for topics...
+[INFO] [1797419103.385048802] [rosbag2_recorder]: Recording...
+[INFO] [1797419103.385067736] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1797419103.484820112] [rosbag2_recorder]: Subscribed to topic '/vio/odometry'
+[INFO] [1797419103.487793537] [rosbag2_recorder]: Subscribed to topic '/camera/camera/infra1/camera_info'
+[INFO] [1797419103.488758261] [rosbag2_recorder]: Subscribed to topic '/camera/camera/infra1/image_rect_raw'
+[INFO] [1797419103.492596368] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1797419103.493725099] [rosbag2_recorder]: Subscribed to topic '/vio/status'
+[INFO] [1797419103.589703092] [rosbag2_recorder]: Subscribed to topic '/camera/camera/infra2/camera_info'
+[INFO] [1797419103.591362151] [rosbag2_recorder]: Subscribed to topic '/camera/camera/infra2/image_rect_raw'
+[INFO] [1797419103.593873540] [rosbag2_recorder]: Subscribed to topic '/camera/camera/imu'
+[INFO] [1797419103.593918892] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1797419103.593930564] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1797419257.809106356] [rosbag2_recorder]: Pausing recording.
+[INFO] [1797419257.809997744] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1797419257.819578774] [rosbag2_recorder]: Recording stopped
+[WARN] [1797419257.819622284] [rosbag2_recorder]: Number of messages lost on the transport layer: 1
+[INFO] [1797419257.820437151] [rosbag2_recorder]: Event publisher thread: Exited

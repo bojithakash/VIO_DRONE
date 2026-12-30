@@ -1,0 +1,11 @@
+# labels are drawn in RViz at the leg ends; waypoints = centre of the corridor at each corner
+hint: "Goals (2D Goal Pose, map frame), one per leg, in order: WP1 (3.5, 0.0)  WP2 (3.5, 3.0)  WP3 (6.5, 3.0)  WP4 (6.5, 1.5)  WP5 (9.0, 1.5)  WP6 (9.0, 4.5)  WP7 (6.0, 4.5)  WP8 (6.0, 7.0)"
+labels:
+  - {text: "WP1", x: 3.50, y: 0.00}
+  - {text: "WP2", x: 3.50, y: 3.00}
+  - {text: "WP3", x: 6.50, y: 3.00}
+  - {text: "WP4", x: 6.50, y: 1.50}
+  - {text: "WP5", x: 9.00, y: 1.50}
+  - {text: "WP6", x: 9.00, y: 4.50}
+  - {text: "WP7", x: 6.00, y: 4.50}
+  - {text: "WP8", x: 6.00, y: 7.00}

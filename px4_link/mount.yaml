@@ -1,0 +1,6 @@
+# Where the front D435i sits on the drone. Used by SITL and the real drone: Gazebo model, TF tree, VIO -> PX4 bridge, EKF2_EV_POS.
+# REAL DRONE: measure these three numbers and also set EKF2_EV_POS_* in the Pixhawk (pixhawk_vio.params).
+# Body frame FLU, origin = base_link of drone_raw_iteration.sdf (drone centre, PX4 in the middle).
+d435i_imu_xyz: [0.125, 0.0, 0.033]     # x: config/camera_extrinsics.yaml front_camera; z: 0.105 m above the floor (config/mapping.yaml floor_z_m) - 0.072 m leg length
+d435i_pitch_down_deg: 10.0             # config/camera_extrinsics.yaml front_camera rpy (positive = nose of the camera DOWN)
+pixhawk_xyz: [0.0, 0.0, 0.0]           # flight controller IMU, level, arrow forward

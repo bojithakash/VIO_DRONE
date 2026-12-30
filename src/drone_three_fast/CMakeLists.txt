@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project(drone_three_fast CXX)
+find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+add_library(drone_three_fast SHARED src/kernels.cpp)
+# no fused multiply-add (gcc's default on ARM) and no fast-math: results must equal numpy's
+target_compile_options(drone_three_fast PRIVATE -Wall -Wextra -O3 -ffp-contract=off)
+ament_python_install_package(${PROJECT_NAME})
+install(TARGETS drone_three_fast DESTINATION lib)
+ament_package()

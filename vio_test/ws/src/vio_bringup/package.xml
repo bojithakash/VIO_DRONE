@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>vio_bringup</name>
+  <version>0.1.0</version>
+  <description>Launch, config and calibration for D435i + OpenVINS stereo VIO</description>
+  <maintainer email="user@example.com">vio</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>realsense2_camera</exec_depend>
+  <exec_depend>ov_msckf</exec_depend>
+  <exec_depend>vio_core</exec_depend>
+  <exec_depend>vio_mapper</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

@@ -1,0 +1,60 @@
+RECORDING - move the camera now. Finish by placing it back on the start spot.
+  5.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.00 rad/s
+ 10.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.01 rad/s
+ 15.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.00 rad/s
+ 20.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.00 rad/s
+ 25.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.00 rad/s
+ 30.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.01 rad/s
+ 35.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.00 rad/s
+ 40.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.01 rad/s
+ 45.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.00 rad/s
+ 50.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.01 rad/s
+ 55.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.00 rad/s
+ 60.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.01 rad/s
+ 65.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.01 rad/s
+ 70.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.01 rad/s
+ 75.3s OK        feat=  0 pos=(+0.00,+0.00,-0.00) |v|=0.00 m/s |w|=0.04 rad/s
+ 80.3s DEGRADED  feat=  0 pos=(+1.83,-0.08,+0.33) |v|=1.08 m/s |w|=1.44 rad/s
+ 85.3s DEGRADED  feat=  2 pos=(-3.71,-2.13,+2.03) |v|=2.61 m/s |w|=0.58 rad/s
+ 90.3s DEGRADED  feat=  0 pos=(-18.65,-7.25,+2.61) |v|=4.48 m/s |w|=0.81 rad/s
+ 95.3s DEGRADED  feat=  1 pos=(-30.32,-11.79,+4.40) |v|=4.19 m/s |w|=5.01 rad/s
+100.3s DEGRADED  feat=  1 pos=(-59.68,-21.16,+5.04) |v|=7.35 m/s |w|=0.60 rad/s
+105.3s DEGRADED  feat=  0 pos=(-56.85,-19.31,+6.66) |v|=5.68 m/s |w|=0.02 rad/s
+110.3s DEGRADED  feat=  0 pos=(-57.71,-19.22,+6.84) |v|=5.63 m/s |w|=0.01 rad/s
+115.3s DEGRADED  feat=  0 pos=(-57.71,-18.98,+6.87) |v|=5.60 m/s |w|=0.01 rad/s
+120.3s DEGRADED  feat=  0 pos=(-57.60,-18.77,+6.86) |v|=5.59 m/s |w|=0.01 rad/s
+125.3s DEGRADED  feat=  0 pos=(-57.50,-18.61,+6.85) |v|=5.58 m/s |w|=0.01 rad/s
+130.3s DEGRADED  feat=  0 pos=(-57.59,-18.54,+6.85) |v|=5.58 m/s |w|=0.01 rad/s
+135.3s DEGRADED  feat=  0 pos=(-57.51,-18.45,+6.83) |v|=5.57 m/s |w|=0.01 rad/s
+140.3s DEGRADED  feat=  0 pos=(-57.53,-18.41,+6.83) |v|=5.57 m/s |w|=0.01 rad/s
+145.3s DEGRADED  feat=  0 pos=(-57.47,-18.35,+6.82) |v|=5.57 m/s |w|=0.01 rad/s
+150.3s DEGRADED  feat=  0 pos=(-57.41,-18.32,+6.82) |v|=5.57 m/s |w|=0.00 rad/s
+155.3s DEGRADED  feat=  0 pos=(-57.37,-18.29,+6.81) |v|=5.57 m/s |w|=0.01 rad/s
+160.3s DEGRADED  feat=  0 pos=(-57.48,-18.31,+6.82) |v|=5.56 m/s |w|=0.00 rad/s
+165.3s LOST      feat=  0 pos=(-57.42,-18.28,+6.81) |v|=5.56 m/s |w|=0.00 rad/s
+170.3s DEGRADED  feat=  0 pos=(-57.37,-18.26,+6.81) |v|=5.56 m/s |w|=0.01 rad/s
+175.3s DEGRADED  feat=  0 pos=(-57.33,-18.25,+6.81) |v|=5.56 m/s |w|=0.00 rad/s
+180.3s DEGRADED  feat=  0 pos=(-57.46,-18.28,+6.82) |v|=5.56 m/s |w|=0.01 rad/s
+185.3s LOST      feat=  0 pos=(-57.41,-18.26,+6.81) |v|=5.56 m/s |w|=0.00 rad/s
+190.3s DEGRADED  feat=  0 pos=(-57.36,-18.25,+6.81) |v|=5.56 m/s |w|=0.01 rad/s
+195.3s DEGRADED  feat=  0 pos=(-57.49,-18.28,+6.82) |v|=5.56 m/s |w|=0.00 rad/s
+200.3s DEGRADED  feat=  0 pos=(-57.44,-18.27,+6.81) |v|=5.56 m/s |w|=0.00 rad/s
+Traceback (most recent call last):
+  File "/home/bojithakash68/vio_test/ws/install/vio_validation/lib/vio_validation/motion_test", line 33, in <module>
+    sys.exit(load_entry_point('vio-validation', 'console_scripts', 'motion_test')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bojithakash68/vio_test/ws/build/vio_validation/vio_validation/motion_test.py", line 35, in main
+    rclpy.spin_once(n, timeout_sec=0.01)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException

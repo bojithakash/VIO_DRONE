@@ -1,0 +1,62 @@
+# Level 5 - common 3D mapping (both D435i feed ONE bounded voxel map). Tags: [SPEC] spec | [ASSUMED] placeholder to tune/measure
+# Camera topics, frames and depth scale come from config/front_camera.yaml / rear_camera.yaml (single source; nothing re-typed here).
+mapping:
+  map_frame: map
+  voxel_map:
+    resolution_m: 0.10                 # [ASSUMED] must be << drone footprint (0.387 m radius); finer = more CPU
+    window_size_m: [12.0, 12.0, 4.0]   # [ASSUMED] local region centred on the drone => memory = (120*120*40)*4 B = 2.3 MB (hard bound)
+    recenter_hysteresis_voxels: 2
+    l_hit: 0.70
+    l_miss: -0.40
+    l_min: -2.0
+    l_max: 3.5
+    occupied_threshold: 0.90           # two hits needed => temporal confirmation (one noisy frame does not create an obstacle)
+    free_threshold: -0.35
+    decay_time_constant_s: 60.0        # [ASSUMED] 0 disables; decay fades information to UNKNOWN, never to FREE
+    ray_margin_m: 0.0
+    body_clear:                        # the vehicle's own body volume (radius = footprint from drone_three.yaml, +-half_height around base_link) is FREE:
+      enabled: true                    #   only UNKNOWN voxels are set; occupied/glass never. Fixes 'no path, expanded 1' after take-off (cameras' blind near field)
+      half_height_m: 0.20              # [ASSUMED] same as navigation planner body_half_height_m
+    evidence_l_free: -0.8              # Level 7: a return in a voxel with L <= this (>=2 clear scans) and no occupied neighbour is motion evidence
+  per_camera:                          # applied identically but INDEPENDENTLY to each camera's own frames
+    stride: 3                          # depth pixel decimation (CPU control; 848x480 -> 212x120)
+    min_range_m: 0.28                  # D435i min depth [VENDOR]
+    max_range_m: 6.0                   # used for mapping/clearing (sensor reaches 10 m but error grows ~ range^2)
+    voxel_filter_m: 0.10               # downsample before integration (also removes duplicates)
+    outlier_removal: {enabled: true, k: 8, std_ratio: 2.0}
+    max_pose_age_s: 0.5                # frames whose stamp is older than this (vs. node clock) are dropped, never integrated
+    tf_timeout_s: 0.05                 # wait for the pose at the frame stamp; on failure the frame is skipped and counted
+    max_rate_hz: 15.0                  # integrate at most this many frames/s/camera (CPU budget on the SBC)
+    accept_health: [OK, DEGRADED]      # camera health states whose frames are integrated
+  ground:
+    floor_z_m: -0.105                     # [ASSUMED] map z of the floor (map origin = take-off pad). Replace by ToF-derived ground estimate later
+    band_m: 0.12                       # points below floor_z+band clear free space but never become OCCUPIED
+  grid_2d:                             # Level 6: /map derived from the 3D voxel map (use_2d_mapping switch in drone_three.yaml)
+    resolution_factor: 1               # 2D cell = factor x voxel size (1 => 0.10 m)
+    band_mode: absolute                # [2026-11-10] fixed 1.0 m flight: band = flight height +-0.4 m (body + legs + margin). relative: band follows the drone height
+    band_below_m: 0.30                 # [ASSUMED] covers the drone body + margin; must be >= footprint half height, tune with navigation
+    band_above_m: 0.30                 # [ASSUMED]
+    absolute_z_lo_m: 0.8               # [USER 2026-12-16 1 m round tunnel] was 0.6 / 1.4 (+-0.4). A 1.0 m round tube narrows to 0.6 m wide at +-0.4 m from its axis, so the 2D map closed it. +-0.2 m = body half-height (navigation.yaml body_half_height_m); the 3D local planner still checks everything
+    absolute_z_hi_m: 1.2
+    publish_hz: 2.0
+  publish:
+    clouds_hz: 5.0                     # front_points / rear_points / combined_points
+    occupancy_hz: 2.0
+    grid_hz: 2.0                       # /mapping/voxel_grid (dense state grid for planners, 576 kB at default size)
+    status_hz: 1.0
+    max_cloud_points: 20000
+    include_glass_in_maps: false       # [2026-11-10] /map and /mapping/occupancy_3d are DEPTH-ONLY; glass stays a separate safety layer (in /mapping/voxel_grid for the planners)
+  global_map:                          # persistent whole-area 3D map (drone_three_mapping.global_map): stable, depth-only, moving tracks excluded
+    enabled: true
+    bounds_m: [-20.0, 60.0, -20.0, 20.0, -0.2, 3.8]   # [ASSUMED] x0 x1 y0 y1 z0 z1 (map frame); 12.8 MB at 0.1 m (80 x 40 x 4 m)
+    dynamic_exclusion_m: 0.4
+    merge_hz: 1.0
+    publish_hz: 0.5                    # /mapping/global_map_3d (latched)
+    display_z_min_m: 0.15              # floor slab not shown / saved
+    display_points_per_voxel: 8        # display only: points drawn per occupied voxel (denser look); planners unaffected
+    display_min_neighbors: 2           # display only: occupied voxels with fewer occupied neighbours (of 26) are hidden as noise
+    display_z_max_m: 3.4               # ceiling slab not shown / saved
+    save_dir: run/maps                 # global_map_3d_latest.{ply,npz}, relative = process cwd
+    save_period_s: 0                   # [USER 2026-11-11 'dont save the maps'] 0 = never write the map to disk (was 30)
+    seed_window: true                  # [USER 2026-11-11 'remember the ways'] cells the global store knows are re-seeded into the live window every second: known routes do not decay to UNKNOWN, so the planners fly them fast
+    load_on_start: false               # [USER 2026-11-11] never reload a saved map: memory is per run only (the drone remembers what it has seen since launch)

@@ -1,0 +1,2 @@
+v1.17.0
+msgs copied from ~/px4-sim/PX4-Autopilot at v1.17.0 (msg/ + msg/versioned/ + srv/); package skeleton from the earlier project's px4_msgs (CMakeLists/package.xml)

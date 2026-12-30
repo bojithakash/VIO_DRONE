@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+from drone_three_camera.sync_node import main
+main()

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>px4_link_cpp</name><version>1.0.0</version>
+  <description>C++ version of px4_link/px4_vision_bridge.py (VIO to PX4, NED/FRD) and a rate-limited TF copy for the Python navigation nodes</description>
+  <maintainer email="user@example.com">drone_1.5.2</maintainer><license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend><depend>nav_msgs</depend><depend>geometry_msgs</depend><depend>std_msgs</depend><depend>tf2_msgs</depend><depend>px4_msgs</depend><depend>yaml-cpp</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

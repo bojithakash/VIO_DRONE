@@ -1,0 +1,2 @@
+cpu rs:camera 15.7%
+errors: 0

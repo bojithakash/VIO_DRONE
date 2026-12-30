@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+from drone_three_planner.explorer2d_node import main
+main()

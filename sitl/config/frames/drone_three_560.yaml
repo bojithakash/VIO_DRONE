@@ -1,0 +1,14 @@
+# Alternative airframe: 560 mm TIP TO TIP overall span [USER 2026-12-16] (prop tip to prop tip across the diagonal). Used with
+#   python3 scripts/generate_model.py drone_three_560      -> simulation/models/drone_three_560 + airframe 22461_gz_drone_three_560
+#   FRAME=drone_three_560 scripts/run_simulation.sh <world>
+# Only the keys below replace config/drone_three.yaml `airframe`; masses, sensors and everything else are unchanged.
+# 560 mm span = 2 x (motor radius + prop radius). 10-inch props would overlap on a frame this small, so 7-inch props [ASSUMED]:
+#   prop radius 0.089, motor radius 0.280 - 0.089 = 0.191 (diagonal 0.382, neighbouring motors 0.270 m apart > 0.178 m prop diameter).
+# Footprint radius = 0.191 + 0.089 = 0.280 m (the f450 frame: 0.387 m).
+name: drone_three_560
+sys_autostart: 22461
+airframe:
+  type: 560 mm tip-to-tip quad-X
+  motor_diagonal_m: 0.382
+  motor_radius_from_center_m: 0.191
+  propeller_diameter_m: 0.178

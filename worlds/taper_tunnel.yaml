@@ -1,0 +1,8 @@
+# labels: clear diameter at stations
+hint: "Round tunnel 1.50 -> 0.80 m clear diameter, entrance x=3.0, exit x=15.0. Goals on y=0 in order: x=3.7 (D 1.46)  x=6.0 (D 1.32)  x=9.0 (D 1.15)  x=12.0 (D 0.97)  x=14.5 (D 0.83)  x=16.5 (D 0.80)"
+labels:
+  - {text: "D 1.50 m", x: 3.00, y: 0.0}
+  - {text: "D 1.32 m", x: 6.00, y: 0.0}
+  - {text: "D 1.15 m", x: 9.00, y: 0.0}
+  - {text: "D 0.97 m", x: 12.00, y: 0.0}
+  - {text: "D 0.80 m", x: 15.00, y: 0.0}

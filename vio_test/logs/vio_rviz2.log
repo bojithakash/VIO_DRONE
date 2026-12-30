@@ -1,0 +1,232 @@
+[INFO] [launch]: All log files can be found below /home/bojithakash68/.ros/log/2026-12-16-16-42-53-209541-bojithakash68-626957
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [realsense2_camera_node-1]: process started with pid [626960]
+[INFO] [run_subscribe_msckf-2]: process started with pid [626961]
+[INFO] [vio_guard-3]: process started with pid [626962]
+[INFO] [vio_mapper-4]: process started with pid [626963]
+[INFO] [rviz2-5]: process started with pid [626964]
+[realsense2_camera_node-1] [INFO] [1797419573.374794887] [camera.camera]: RealSense ROS v4.59.1
+[realsense2_camera_node-1] [INFO] [1797419573.374861846] [camera.camera]: Built with LibRealSense v2.59.1
+[realsense2_camera_node-1] [INFO] [1797419573.374869970] [camera.camera]: Running with LibRealSense v2.59.1
+[realsense2_camera_node-1]  16/12 16:42:53,375 WARNING [133104946673344] (context.cpp:42) No valid configuration file found at : /home/bojithakash68/.realsense-config.json loading defaults
+[run_subscribe_msckf-2] [32moverriding node [1m[32mverbosity[0m[32m with value from ROS!
+[run_subscribe_msckf-2] [0mSetting printing level to: WARNING
+[realsense2_camera_node-1] [INFO] [1797419573.575244461] [camera.camera]: Device with serial number 261222076604 was found.
+[realsense2_camera_node-1] 
+[realsense2_camera_node-1] [INFO] [1797419573.575289761] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.
+[realsense2_camera_node-1] [INFO] [1797419573.575295872] [camera.camera]: Device with name RealSense D435I was found.
+[realsense2_camera_node-1] [INFO] [1797419573.575463398] [camera.camera]: Device with port number 2-2 was found.
+[realsense2_camera_node-1] [INFO] [1797419573.575469950] [camera.camera]: Device USB type: 3.2
+[realsense2_camera_node-1] [INFO] [1797419573.575475730] [camera.camera]: Starting device RealSense D435I (Product ID: 0x0B3A)
+[realsense2_camera_node-1] [INFO] [1797419573.575504030] [camera.camera]: getParameters...
+[realsense2_camera_node-1] [WARN] [1797419573.576318703] [camera.camera]: For the 'unite_imu_method' param update to take effect, re-enable either gyro or accel stream.
+[realsense2_camera_node-1] [INFO] [1797419573.576359415] [camera.camera]: JSON file is not provided
+[realsense2_camera_node-1] [INFO] [1797419573.576368341] [camera.camera]: Device Name: RealSense D435I
+[realsense2_camera_node-1] [INFO] [1797419573.576375624] [camera.camera]: Device Serial No: 261222076604
+[realsense2_camera_node-1] [INFO] [1797419573.576382666] [camera.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+[realsense2_camera_node-1] [INFO] [1797419573.576391632] [camera.camera]: Device FW version: 5.17.3.10
+[realsense2_camera_node-1] [INFO] [1797419573.576398364] [camera.camera]: Device Product ID: 0x0B3A
+[realsense2_camera_node-1] [INFO] [1797419573.576404575] [camera.camera]: Sync Mode: Off
+[rviz2-5] [INFO] [1797419573.580789220] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-5] [INFO] [1797419573.580976401] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-5] [INFO] [1797419573.598913917] [rviz2]: Stereo is NOT SUPPORTED
+[realsense2_camera_node-1] [WARN] [1797419573.660228678] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797419573.660526786] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797419573.664467935] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797419573.664512304] [camera.camera]: re-enable the stream for the change to take effect.
+[rviz2-5] [INFO] [1797419573.664978499] [rviz]: Subscribing to: /ov_msckf/points_slam
+[rviz2-5] 
+[rviz2-5] [INFO] [1797419573.665567022] [rviz]: Subscribing to: /vio/map_cloud
+[rviz2-5] 
+[realsense2_camera_node-1] [INFO] [1797419573.670802183] [camera.camera]: Stopping Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797419573.670852301] [camera.camera]: Stopping Sensor: Motion Module
+[rviz2-5] [INFO] [1797419573.698544010] [rviz2]: Stereo is NOT SUPPORTED
+[realsense2_camera_node-1] [INFO] [1797419573.714300132] [camera.camera]: Starting Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797419573.719262560] [camera.camera]: Open profile: stream_type: Infra(1), Format: Y8, Width: 640, Height: 360, FPS: 60
+[realsense2_camera_node-1] [INFO] [1797419573.719314111] [camera.camera]: Open profile: stream_type: Infra(2), Format: Y8, Width: 640, Height: 360, FPS: 60
+[realsense2_camera_node-1] [INFO] [1797419573.719321635] [camera.camera]: Open profile: stream_type: Depth(0), Format: Z16, Width: 640, Height: 360, FPS: 60
+[realsense2_camera_node-1] [INFO] [1797419573.742840003] [camera.camera]: Starting Sensor: Motion Module
+[realsense2_camera_node-1] [INFO] [1797419573.744588820] [camera.camera]: Open profile: stream_type: Accel(0)Format: MOTION_XYZ32F, FPS: 400
+[realsense2_camera_node-1] [INFO] [1797419573.744607463] [camera.camera]: Open profile: stream_type: Gyro(0)Format: MOTION_XYZ32F, FPS: 400
+[realsense2_camera_node-1] [INFO] [1797419573.751394793] [camera.camera]: RealSense Node Is Up!
+[realsense2_camera_node-1] [WARN] [1797419573.805103965] [camera.camera]: frame's time domain is HARDWARE_CLOCK. Timestamps may reset periodically.
+[rviz2-5] [INFO] [1797419574.347764651] [rviz2]: Trying to create a map of size 600 x 600 using 1 swatches
+[rviz2-5] [ERROR] [1797419574.376465445] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-5] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-5]  GLSL link result : 
+[rviz2-5] active samplers with a different type refer to the same texture image unit
+[vio_guard-3] [WARN] [1797419575.426878755] [vio_guard]: VIO state INITIALIZING -> OK: tracking nominal
+[run_subscribe_msckf-2] [33m[init]: not enough feats to compute disp: 0,0 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,0 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,38 < 15
+[vio_mapper-4] [INFO] [1797419583.318036369] [vio_mapper]: frames used 78, skipped (vio not OK 102, fast rotation 0, no tf 0), voxels 1229
+[vio_guard-3] [WARN] [1797419591.853425543] [vio_guard]: VIO state OK -> LOST: non-finite estimate
+[vio_guard-3] [WARN] [1797419591.856065260] [vio_guard]: VIO state LOST -> OK: tracking nominal
+[vio_mapper-4] [INFO] [1797419593.318004744] [vio_mapper]: frames used 177, skipped (vio not OK 102, fast rotation 0, no tf 0), voxels 1559
+[vio_guard-3] [WARN] [1797419600.402538694] [vio_guard]: VIO state OK -> DEGRADED: only 1 tracked features
+[vio_guard-3] [WARN] [1797419600.437765539] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_mapper-4] [INFO] [1797419603.318003767] [vio_mapper]: frames used 274, skipped (vio not OK 106, fast rotation 2, no tf 0), voxels 1814
+[vio_guard-3] [WARN] [1797419610.148247486] [vio_guard]: VIO state OK -> DEGRADED: only 1 tracked features
+[vio_guard-3] [WARN] [1797419610.350949060] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419610.581155265] [vio_guard]: VIO state OK -> DEGRADED: only 5 tracked features
+[vio_guard-3] [WARN] [1797419610.716282740] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419611.519473037] [vio_guard]: VIO state OK -> DEGRADED: only 4 tracked features
+[vio_guard-3] [WARN] [1797419611.920089296] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_mapper-4] [INFO] [1797419613.318007949] [vio_mapper]: frames used 357, skipped (vio not OK 152, fast rotation 55, no tf 0), voxels 14823
+[vio_guard-3] [WARN] [1797419614.190039206] [vio_guard]: VIO state OK -> DEGRADED: only 7 tracked features
+[vio_guard-3] [WARN] [1797419614.823226321] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_mapper-4] [INFO] [1797419623.318003325] [vio_mapper]: frames used 448, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 16999
+[vio_mapper-4] [INFO] [1797419633.318007277] [vio_mapper]: frames used 547, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17119
+[vio_mapper-4] [INFO] [1797419643.318003180] [vio_mapper]: frames used 646, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17199
+[vio_mapper-4] [INFO] [1797419653.318004201] [vio_mapper]: frames used 745, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17280
+[vio_mapper-4] [INFO] [1797419663.318001293] [vio_mapper]: frames used 845, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17363
+[vio_mapper-4] [INFO] [1797419673.318000791] [vio_mapper]: frames used 944, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17437
+[vio_mapper-4] [INFO] [1797419683.318003150] [vio_mapper]: frames used 1044, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17502
+[vio_mapper-4] [INFO] [1797419693.318021502] [vio_mapper]: frames used 1142, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17595
+[vio_mapper-4] [INFO] [1797419703.317998574] [vio_mapper]: frames used 1228, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17640
+[vio_mapper-4] [INFO] [1797419713.317997007] [vio_mapper]: frames used 1328, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17706
+[vio_mapper-4] [INFO] [1797419723.318015685] [vio_mapper]: frames used 1427, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17770
+[vio_mapper-4] [INFO] [1797419733.318005934] [vio_mapper]: frames used 1527, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17829
+[vio_mapper-4] [INFO] [1797419743.318013804] [vio_mapper]: frames used 1627, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17902
+[vio_mapper-4] [INFO] [1797419753.318003017] [vio_mapper]: frames used 1727, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 17971
+[vio_mapper-4] [INFO] [1797419763.318003584] [vio_mapper]: frames used 1827, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18013
+[vio_mapper-4] [INFO] [1797419773.318005815] [vio_mapper]: frames used 1926, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18089
+[vio_mapper-4] [INFO] [1797419783.318000614] [vio_mapper]: frames used 2026, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18148
+[vio_mapper-4] [INFO] [1797419793.318006862] [vio_mapper]: frames used 2126, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18206
+[run_subscribe_msckf-2] [0m[33mPropagator::select_imu_readings(): Zero DT between IMU reading 4 and 5, removing it!
+[run_subscribe_msckf-2] [0m[33mPropagator::select_imu_readings(): Zero DT between IMU reading 4 and 5, removing it!
+[vio_mapper-4] [INFO] [1797419803.318003660] [vio_mapper]: frames used 2226, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18277
+[vio_mapper-4] [INFO] [1797419813.318007622] [vio_mapper]: frames used 2326, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18333
+[vio_mapper-4] [INFO] [1797419823.318019492] [vio_mapper]: frames used 2426, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18382
+[vio_mapper-4] [INFO] [1797419833.318001324] [vio_mapper]: frames used 2525, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18423
+[vio_mapper-4] [INFO] [1797419843.318002737] [vio_mapper]: frames used 2625, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18488
+[vio_mapper-4] [INFO] [1797419853.318005713] [vio_mapper]: frames used 2725, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18559
+[vio_mapper-4] [INFO] [1797419863.317998906] [vio_mapper]: frames used 2825, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18633
+[vio_mapper-4] [INFO] [1797419873.318009873] [vio_mapper]: frames used 2925, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18695
+[vio_guard-3] [WARN] [1797419875.000041419] [vio_guard]: VIO state OK -> LOST: non-finite estimate
+[vio_guard-3] [WARN] [1797419875.001662749] [vio_guard]: VIO state LOST -> OK: tracking nominal
+[vio_mapper-4] [INFO] [1797419883.318011064] [vio_mapper]: frames used 3024, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18746
+[vio_mapper-4] [INFO] [1797419893.317996153] [vio_mapper]: frames used 3124, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18811
+[vio_mapper-4] [INFO] [1797419903.318001393] [vio_mapper]: frames used 3224, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18867
+[vio_mapper-4] [INFO] [1797419913.318005747] [vio_mapper]: frames used 3324, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18909
+[vio_mapper-4] [INFO] [1797419923.317997403] [vio_mapper]: frames used 3424, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 18971
+[vio_mapper-4] [INFO] [1797419933.318003410] [vio_mapper]: frames used 3523, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19007
+[vio_mapper-4] [INFO] [1797419943.318005702] [vio_mapper]: frames used 3623, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19039
+[vio_mapper-4] [INFO] [1797419953.318010318] [vio_mapper]: frames used 3723, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19076
+[vio_mapper-4] [INFO] [1797419963.317999584] [vio_mapper]: frames used 3822, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19119
+[vio_mapper-4] [INFO] [1797419973.318024833] [vio_mapper]: frames used 3922, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19166
+[vio_mapper-4] [INFO] [1797419983.318004229] [vio_mapper]: frames used 4022, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19205
+[vio_mapper-4] [INFO] [1797419993.318002896] [vio_mapper]: frames used 4122, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19273
+[vio_mapper-4] [INFO] [1797420003.318006750] [vio_mapper]: frames used 4222, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19318
+[vio_mapper-4] [INFO] [1797420013.318002228] [vio_mapper]: frames used 4321, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19358
+[vio_mapper-4] [INFO] [1797420023.317998597] [vio_mapper]: frames used 4421, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19415
+[vio_mapper-4] [INFO] [1797420033.317998219] [vio_mapper]: frames used 4521, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19455
+[vio_mapper-4] [INFO] [1797420043.318003407] [vio_mapper]: frames used 4621, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19497
+[vio_mapper-4] [INFO] [1797420053.317997300] [vio_mapper]: frames used 4720, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19535
+[vio_mapper-4] [INFO] [1797420063.318004220] [vio_mapper]: frames used 4806, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19581
+[vio_mapper-4] [INFO] [1797420073.318002581] [vio_mapper]: frames used 4905, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19617
+[vio_mapper-4] [INFO] [1797420083.318007729] [vio_mapper]: frames used 5005, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19662
+[vio_mapper-4] [INFO] [1797420093.318027604] [vio_mapper]: frames used 5104, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19701
+[vio_mapper-4] [INFO] [1797420103.318002784] [vio_mapper]: frames used 5204, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19734
+[vio_mapper-4] [INFO] [1797420113.318009887] [vio_mapper]: frames used 5304, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19777
+[vio_mapper-4] [INFO] [1797420123.318000476] [vio_mapper]: frames used 5404, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19818
+[vio_mapper-4] [INFO] [1797420133.318014672] [vio_mapper]: frames used 5504, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19854
+[vio_mapper-4] [INFO] [1797420143.318008361] [vio_mapper]: frames used 5604, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19889
+[run_subscribe_msckf-2] [0m[33mPropagator::select_imu_readings(): Zero DT between IMU reading 4 and 5, removing it!
+[vio_mapper-4] [INFO] [1797420153.318185582] [vio_mapper]: frames used 5703, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19931
+[vio_mapper-4] [INFO] [1797420163.318005759] [vio_mapper]: frames used 5801, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19960
+[vio_mapper-4] [INFO] [1797420173.318008877] [vio_mapper]: frames used 5901, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 19995
+[vio_mapper-4] [INFO] [1797420183.318002691] [vio_mapper]: frames used 6001, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20023
+[vio_mapper-4] [INFO] [1797420193.318002462] [vio_mapper]: frames used 6101, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20058
+[vio_mapper-4] [INFO] [1797420203.318007092] [vio_mapper]: frames used 6201, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20093
+[realsense2_camera_node-1]  16/12 16:53:32,677 WARNING [133104584877760] (global_timestamp_reader.cpp:409) time_diff_keeper: clock fit re-based from rejected-sample window after 60 consecutive innovation-gate rejections
+[vio_mapper-4] [INFO] [1797420213.318004242] [vio_mapper]: frames used 6301, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20125
+[vio_mapper-4] [INFO] [1797420223.318003734] [vio_mapper]: frames used 6401, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20168
+[vio_mapper-4] [INFO] [1797420233.318006532] [vio_mapper]: frames used 6500, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20198
+[vio_mapper-4] [INFO] [1797420243.318003471] [vio_mapper]: frames used 6600, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20230
+[vio_mapper-4] [INFO] [1797420253.318006314] [vio_mapper]: frames used 6700, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20272
+[vio_mapper-4] [INFO] [1797420263.317999988] [vio_mapper]: frames used 6800, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20301
+[vio_mapper-4] [INFO] [1797420273.318005577] [vio_mapper]: frames used 6900, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20335
+[vio_mapper-4] [INFO] [1797420283.318003570] [vio_mapper]: frames used 6999, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20375
+[vio_mapper-4] [INFO] [1797420293.318010907] [vio_mapper]: frames used 7099, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20418
+[vio_mapper-4] [INFO] [1797420303.318005257] [vio_mapper]: frames used 7199, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20442
+[vio_mapper-4] [INFO] [1797420313.318000658] [vio_mapper]: frames used 7299, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20465
+[vio_mapper-4] [INFO] [1797420323.317955506] [vio_mapper]: frames used 7399, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20499
+[vio_mapper-4] [INFO] [1797420333.318258004] [vio_mapper]: frames used 7498, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20537
+[vio_mapper-4] [INFO] [1797420343.317998036] [vio_mapper]: frames used 7598, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20576
+[vio_mapper-4] [INFO] [1797420353.318002747] [vio_mapper]: frames used 7698, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20602
+[vio_guard-3] [WARN] [1797420356.981367256] [vio_guard]: VIO state OK -> LOST: non-finite estimate
+[vio_guard-3] [WARN] [1797420356.983859833] [vio_guard]: VIO state LOST -> OK: tracking nominal
+[vio_mapper-4] [INFO] [1797420363.318010022] [vio_mapper]: frames used 7798, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20643
+[vio_mapper-4] [INFO] [1797420373.318005670] [vio_mapper]: frames used 7898, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20668
+[vio_mapper-4] [INFO] [1797420383.318010281] [vio_mapper]: frames used 7998, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20694
+[vio_mapper-4] [INFO] [1797420393.318003395] [vio_mapper]: frames used 8097, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20724
+[vio_mapper-4] [INFO] [1797420403.317976995] [vio_mapper]: frames used 8197, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20747
+[vio_mapper-4] [INFO] [1797420413.318000911] [vio_mapper]: frames used 8297, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20769
+[vio_mapper-4] [INFO] [1797420423.318006898] [vio_mapper]: frames used 8396, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20795
+[run_subscribe_msckf-2] [0m[33mPropagator::select_imu_readings(): Zero DT between IMU reading 5 and 6, removing it!
+[rviz2-5] [INFO] [1797420425.025111448] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [rviz2-5]: process has finished cleanly [pid 626964]
+[vio_mapper-4] [INFO] [1797420433.318003110] [vio_mapper]: frames used 8496, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20822
+[vio_mapper-4] [INFO] [1797420443.318004879] [vio_mapper]: frames used 8596, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20847
+[vio_mapper-4] [INFO] [1797420453.318006135] [vio_mapper]: frames used 8695, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20890
+[vio_mapper-4] [INFO] [1797420463.318007573] [vio_mapper]: frames used 8795, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20909
+[vio_mapper-4] [INFO] [1797420473.317995632] [vio_mapper]: frames used 8895, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20939
+[vio_mapper-4] [INFO] [1797420483.318021539] [vio_mapper]: frames used 8995, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20962
+[vio_mapper-4] [INFO] [1797420493.318010464] [vio_mapper]: frames used 9095, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 20988
+[vio_mapper-4] [INFO] [1797420503.318005961] [vio_mapper]: frames used 9194, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21026
+[vio_mapper-4] [INFO] [1797420513.317998424] [vio_mapper]: frames used 9294, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21062
+[vio_mapper-4] [INFO] [1797420523.318001464] [vio_mapper]: frames used 9394, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21089
+[vio_mapper-4] [INFO] [1797420533.318015231] [vio_mapper]: frames used 9494, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21123
+[vio_guard-3] [WARN] [1797420534.259701439] [vio_guard]: VIO state OK -> LOST: non-finite estimate
+[vio_guard-3] [WARN] [1797420534.262180371] [vio_guard]: VIO state LOST -> OK: tracking nominal
+[vio_mapper-4] [INFO] [1797420543.318013982] [vio_mapper]: frames used 9594, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21144
+[vio_mapper-4] [INFO] [1797420553.318006459] [vio_mapper]: frames used 9693, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21182
+[vio_mapper-4] [INFO] [1797420563.318009917] [vio_mapper]: frames used 9791, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21218
+[vio_mapper-4] [INFO] [1797420573.318004622] [vio_mapper]: frames used 9891, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21242
+[vio_mapper-4] [INFO] [1797420583.318008781] [vio_mapper]: frames used 9991, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21264
+[vio_mapper-4] [INFO] [1797420593.318003660] [vio_mapper]: frames used 10091, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21295
+[vio_mapper-4] [INFO] [1797420603.318002655] [vio_mapper]: frames used 10190, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21339
+[vio_mapper-4] [INFO] [1797420613.318006389] [vio_mapper]: frames used 10290, skipped (vio not OK 190, fast rotation 64, no tf 0), voxels 21367
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [vio_mapper-4]: sending signal 'SIGINT' to process[vio_mapper-4]
+[INFO] [vio_guard-3]: sending signal 'SIGINT' to process[vio_guard-3]
+[INFO] [run_subscribe_msckf-2]: sending signal 'SIGINT' to process[run_subscribe_msckf-2]
+[INFO] [realsense2_camera_node-1]: sending signal 'SIGINT' to process[realsense2_camera_node-1]
+[vio_mapper-4] [INFO] [1797420618.659114341] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[vio_guard-3] [INFO] [1797420618.659643460] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[run_subscribe_msckf-2] [INFO] [1797420618.660097416] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[realsense2_camera_node-1] [INFO] [1797420618.660578266] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[realsense2_camera_node-1] [INFO] [1797420618.661032342] [camera.camera]: Stop Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797420618.661072438] [camera.camera]: Close Sensor. 
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[realsense2_camera_node-1] [INFO] [1797420618.663585466] [camera.camera]: Close Sensor - Done. 
+[realsense2_camera_node-1] [INFO] [1797420618.663599269] [camera.camera]: Stop Sensor: Motion Module
+[realsense2_camera_node-1] [INFO] [1797420618.663854518] [camera.camera]: Close Sensor. 
+[run_subscribe_msckf-2] terminate called after throwing an instance of 'std::system_error'
+[run_subscribe_msckf-2]   what():  Invalid argument
+[INFO] [vio_guard-3]: process has finished cleanly [pid 626962]
+[INFO] [vio_mapper-4]: process has finished cleanly [pid 626963]
+[realsense2_camera_node-1] [INFO] [1797420619.557247622] [camera.camera]: Close Sensor - Done. 
+[ERROR] [run_subscribe_msckf-2]: process has died [pid 626961, exit code -6, cmd '/home/bojithakash68/vio_test/ws/install/ov_msckf/lib/ov_msckf/run_subscribe_msckf --ros-args -r __ns:=/ov_msckf --params-file /tmp/launch_params_nf7a1z_j'].
+[run_subscribe_msckf-2] [0m
+[realsense2_camera_node-1] [INFO] [1797420620.685701040] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [realsense2_camera_node-1]: process has finished cleanly [pid 626960]

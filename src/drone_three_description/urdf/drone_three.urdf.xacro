@@ -1,0 +1,285 @@
+<?xml version="1.0"?>
+<!--
+  drone_three – F450-style quad-X, 520 mm motor-to-motor. Every number comes from config/drone_three.yaml and
+  config/camera_extrinsics.yaml (installed in this package's share/config). Nothing is hard-coded here.
+  Body frame base_link = FLU (x forward, y left, z up).  Camera optical frames = REP-103 (z forward, x right, y down).
+  Args:
+    config_dir                         directory holding the two YAML files
+    include_camera_internal_frames     true in simulation; false on hardware where realsense-ros publishes them itself
+-->
+<robot name="drone_three" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="config_dir" default="$(find drone_three_description)/config"/>
+  <xacro:arg name="include_camera_internal_frames" default="true"/>
+
+  <xacro:property name="cfg" value="${xacro.load_yaml('$(arg config_dir)/drone_three.yaml')}"/>
+  <xacro:property name="ext" value="${xacro.load_yaml('$(arg config_dir)/camera_extrinsics.yaml')}"/>
+  <xacro:property name="air" value="${cfg['airframe']}"/>
+  <xacro:property name="comp" value="${cfg['components']}"/>
+  <xacro:property name="R" value="${air['motor_radius_from_center_m']}"/>
+  <xacro:property name="C45" value="${0.7071067811865476}"/>
+
+  <!-- ====================== materials ====================== -->
+  <material name="carbon"><color rgba="0.10 0.10 0.10 1"/></material>
+  <material name="frame_red"><color rgba="0.80 0.10 0.10 1"/></material>
+  <material name="frame_white"><color rgba="0.92 0.92 0.92 1"/></material>
+  <material name="pcb_green"><color rgba="0.10 0.45 0.20 1"/></material>
+  <material name="battery_blue"><color rgba="0.10 0.20 0.70 1"/></material>
+  <material name="cam_silver"><color rgba="0.70 0.70 0.72 1"/></material>
+  <material name="prop_gray"><color rgba="0.35 0.35 0.35 0.6"/></material>
+
+  <!-- ====================== inertia macros (solid box / z-axis cylinder) ====================== -->
+  <xacro:macro name="box_inertial" params="m sx sy sz ox:=0 oy:=0 oz:=0">
+    <inertial>
+      <origin xyz="${ox} ${oy} ${oz}" rpy="0 0 0"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(sy*sy+sz*sz)/12}" iyy="${m*(sx*sx+sz*sz)/12}" izz="${m*(sx*sx+sy*sy)/12}"
+               ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="cyl_inertial" params="m r h">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(3*r*r+h*h)/12}" iyy="${m*(3*r*r+h*h)/12}" izz="${m*r*r/2}" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- ====================== central frame ====================== -->
+  <link name="base_link">
+    <visual>
+      <geometry><box size="${comp['center_plates']['size'][0]} ${comp['center_plates']['size'][1]} ${comp['center_plates']['size'][2]}"/></geometry>
+      <material name="frame_white"/>
+    </visual>
+    <xacro:box_inertial m="${comp['center_plates']['mass']}"
+        sx="${comp['center_plates']['size'][0]}" sy="${comp['center_plates']['size'][1]}" sz="${comp['center_plates']['size'][2]}"
+        ox="${comp['center_plates']['origin'][0]}" oy="${comp['center_plates']['origin'][1]}" oz="${comp['center_plates']['origin'][2]}"/>
+  </link>
+
+  <!-- ====================== one arm + motor + ESC + propeller + landing leg per motor ====================== -->
+  <xacro:macro name="motor_unit" params="idx">
+    <xacro:property name="mt" value="${air['motors'][idx]}"/>
+    <xacro:property name="mx" value="${mt['sx']*R*C45}"/>
+    <xacro:property name="my" value="${mt['sy']*R*C45}"/>
+    <xacro:property name="yaw" value="${atan2(my, mx)}"/>
+    <xacro:property name="arm_len" value="${R}"/>
+    <xacro:property name="mz" value="${comp['arm']['height']/2 + comp['motor']['height']/2}"/>
+    <xacro:property name="n" value="${mt['id']}"/>
+
+    <!-- arm: box from base_link origin to the motor axis, centred half-way -->
+    <link name="arm_${n}">
+      <visual>
+        <geometry><box size="${arm_len} ${comp['arm']['width']} ${comp['arm']['height']}"/></geometry>
+        <material name="${'frame_red' if mt['sx']&gt;0 else 'frame_white'}"/>
+      </visual>
+      <xacro:box_inertial m="${comp['arm']['mass']}" sx="${arm_len}" sy="${comp['arm']['width']}" sz="${comp['arm']['height']}"/>
+    </link>
+    <joint name="arm_${n}_joint" type="fixed">
+      <parent link="base_link"/><child link="arm_${n}"/>
+      <origin xyz="${mx/2} ${my/2} 0" rpy="0 0 ${yaw}"/>
+    </joint>
+
+    <!-- motor (origin on the motor axis, z = motor centre) -->
+    <link name="motor_${n}">
+      <visual>
+        <geometry><cylinder radius="${comp['motor']['radius']}" length="${comp['motor']['height']}"/></geometry>
+        <material name="carbon"/>
+      </visual>
+      <xacro:cyl_inertial m="${comp['motor']['mass']}" r="${comp['motor']['radius']}" h="${comp['motor']['height']}"/>
+    </link>
+    <joint name="motor_${n}_joint" type="fixed">
+      <parent link="base_link"/><child link="motor_${n}"/>
+      <origin xyz="${mx} ${my} ${mz}" rpy="0 0 0"/>
+    </joint>
+
+    <!-- propeller (hub frame; spin direction is recorded in the name for the Gazebo model, Level 2) -->
+    <link name="propeller_${n}_${mt['spin']}">
+      <visual>
+        <geometry><cylinder radius="${air['propeller_diameter_m']/2}" length="${comp['propeller']['thickness']}"/></geometry>
+        <material name="prop_gray"/>
+      </visual>
+      <xacro:cyl_inertial m="${comp['propeller']['mass']}" r="${air['propeller_diameter_m']/2}" h="${comp['propeller']['thickness']}"/>
+    </link>
+    <joint name="propeller_${n}_joint" type="fixed">
+      <parent link="base_link"/><child link="propeller_${n}_${mt['spin']}"/>
+      <origin xyz="${mx} ${my} ${air['propeller_height_above_arm_m']}" rpy="0 0 0"/>
+    </joint>
+
+    <!-- ESC on the arm -->
+    <link name="esc_${n}">
+      <visual>
+        <geometry><box size="${comp['esc']['size'][0]} ${comp['esc']['size'][1]} ${comp['esc']['size'][2]}"/></geometry>
+        <material name="pcb_green"/>
+      </visual>
+      <xacro:box_inertial m="${comp['esc']['mass']}"
+          sx="${comp['esc']['size'][0]}" sy="${comp['esc']['size'][1]}" sz="${comp['esc']['size'][2]}"/>
+    </link>
+    <joint name="esc_${n}_joint" type="fixed">
+      <parent link="base_link"/><child link="esc_${n}"/>
+      <origin xyz="${mx*comp['esc']['radial_fraction']} ${my*comp['esc']['radial_fraction']} ${comp['esc']['z']}" rpy="0 0 ${yaw}"/>
+    </joint>
+
+    <!-- landing leg (vertical, hangs below base_link) -->
+    <xacro:property name="lr" value="${comp['landing_leg']['radius_from_center']}"/>
+    <link name="landing_leg_${n}">
+      <visual>
+        <geometry><box size="${comp['landing_leg']['size'][0]} ${comp['landing_leg']['size'][1]} ${comp['landing_leg']['size'][2]}"/></geometry>
+        <material name="carbon"/>
+      </visual>
+      <xacro:box_inertial m="${comp['landing_leg']['mass']}"
+          sx="${comp['landing_leg']['size'][0]}" sy="${comp['landing_leg']['size'][1]}" sz="${comp['landing_leg']['size'][2]}"/>
+    </link>
+    <joint name="landing_leg_${n}_joint" type="fixed">
+      <parent link="base_link"/><child link="landing_leg_${n}"/>
+      <origin xyz="${mt['sx']*lr*C45} ${mt['sy']*lr*C45} ${-comp['landing_leg']['size'][2]/2}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:motor_unit idx="0"/>
+  <xacro:motor_unit idx="1"/>
+  <xacro:motor_unit idx="2"/>
+  <xacro:motor_unit idx="3"/>
+
+  <!-- ====================== battery, flight controller, companion computer ====================== -->
+  <link name="battery_link">
+    <visual>
+      <geometry><box size="${comp['battery']['size'][0]} ${comp['battery']['size'][1]} ${comp['battery']['size'][2]}"/></geometry>
+      <material name="battery_blue"/>
+    </visual>
+    <xacro:box_inertial m="${comp['battery']['mass']}"
+        sx="${comp['battery']['size'][0]}" sy="${comp['battery']['size'][1]}" sz="${comp['battery']['size'][2]}"/>
+  </link>
+  <joint name="battery_joint" type="fixed">
+    <parent link="base_link"/><child link="battery_link"/>
+    <origin xyz="${comp['battery']['origin'][0]} ${comp['battery']['origin'][1]} ${comp['battery']['origin'][2]}" rpy="0 0 0"/>
+  </joint>
+
+  <link name="pixhawk_6x_link">
+    <visual>
+      <geometry><box size="${comp['pixhawk_6x']['size'][0]} ${comp['pixhawk_6x']['size'][1]} ${comp['pixhawk_6x']['size'][2]}"/></geometry>
+      <material name="carbon"/>
+    </visual>
+    <xacro:box_inertial m="${comp['pixhawk_6x']['mass']}"
+        sx="${comp['pixhawk_6x']['size'][0]}" sy="${comp['pixhawk_6x']['size'][1]}" sz="${comp['pixhawk_6x']['size'][2]}"/>
+  </link>
+  <joint name="pixhawk_6x_joint" type="fixed">
+    <parent link="base_link"/><child link="pixhawk_6x_link"/>
+    <origin xyz="${comp['pixhawk_6x']['origin'][0]} ${comp['pixhawk_6x']['origin'][1]} ${comp['pixhawk_6x']['origin'][2]}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- imu_link: Pixhawk IMU frame (massless frame) -->
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="${ext['imu']['parent']}"/><child link="imu_link"/>
+    <origin xyz="${ext['imu']['xyz'][0]} ${ext['imu']['xyz'][1]} ${ext['imu']['xyz'][2]}"
+            rpy="${radians(ext['imu']['rpy_deg'][0])} ${radians(ext['imu']['rpy_deg'][1])} ${radians(ext['imu']['rpy_deg'][2])}"/>
+  </joint>
+
+  <link name="sbc_link">
+    <visual>
+      <geometry><box size="${comp['sbc_radxa_q6a']['size'][0]} ${comp['sbc_radxa_q6a']['size'][1]} ${comp['sbc_radxa_q6a']['size'][2]}"/></geometry>
+      <material name="pcb_green"/>
+    </visual>
+    <xacro:box_inertial m="${comp['sbc_radxa_q6a']['mass']}"
+        sx="${comp['sbc_radxa_q6a']['size'][0]}" sy="${comp['sbc_radxa_q6a']['size'][1]}" sz="${comp['sbc_radxa_q6a']['size'][2]}"/>
+  </link>
+  <joint name="sbc_joint" type="fixed">
+    <parent link="base_link"/><child link="sbc_link"/>
+    <origin xyz="${comp['sbc_radxa_q6a']['origin'][0]} ${comp['sbc_radxa_q6a']['origin'][1]} ${comp['sbc_radxa_q6a']['origin'][2]}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- internal D435i sensor frames (simulation only; hardware driver publishes its own) -->
+  <xacro:macro name="cam_sub_frame" params="cam sub xyz optical:=true">
+    <link name="${cam}_${sub}_frame"/>
+    <joint name="${cam}_${sub}_joint" type="fixed">
+      <parent link="${cam}_link"/><child link="${cam}_${sub}_frame"/>
+      <origin xyz="${xyz[0]} ${xyz[1]} ${xyz[2]}" rpy="0 0 0"/>
+    </joint>
+    <xacro:if value="${optical}">
+      <link name="${cam}_${sub}_optical_frame"/>
+      <joint name="${cam}_${sub}_optical_joint" type="fixed">
+        <parent link="${cam}_${sub}_frame"/><child link="${cam}_${sub}_optical_frame"/>
+        <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      </joint>
+    </xacro:if>
+  </xacro:macro>
+
+  <!-- ====================== RealSense D435i / D435 (one macro, instantiated twice with independent extrinsics; the IMU frame only where
+       drone_three.yaml camera_devices.<name>.has_imu is true: front D435i yes, rear D435 no) ====================== -->
+  <xacro:macro name="d435i" params="name">
+    <xacro:property name="ex" value="${ext[name]}"/>
+    <xacro:property name="ci" value="${ext['d435i_internal']}"/>
+    <xacro:property name="dims" value="${comp['d435i']['size']}"/>
+
+    <link name="${name}_link">
+      <visual>
+        <origin xyz="${-dims[0]/2} ${-0.025} 0" rpy="0 0 0"/>
+        <geometry><box size="${dims[0]} ${dims[1]} ${dims[2]}"/></geometry>
+        <material name="cam_silver"/>
+      </visual>
+      <xacro:box_inertial m="${comp['d435i']['mass']}" sx="${dims[0]}" sy="${dims[1]}" sz="${dims[2]}" oy="${-0.025}" ox="${-dims[0]/2}"/>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="${ex['parent']}"/><child link="${name}_link"/>
+      <origin xyz="${ex['xyz'][0]} ${ex['xyz'][1]} ${ex['xyz'][2]}"
+              rpy="${radians(ex['rpy_deg'][0])} ${radians(ex['rpy_deg'][1])} ${radians(ex['rpy_deg'][2])}"/>
+    </joint>
+
+    <!-- optical frame of the depth/infra1 sensor; always present (the VIO and mapping nodes rely on it) -->
+    <link name="${name}_depth_optical_frame"/>
+    <joint name="${name}_depth_optical_joint" type="fixed">
+      <parent link="${name}_link"/><child link="${name}_depth_optical_frame"/>
+      <origin xyz="${ci['depth_xyz'][0]} ${ci['depth_xyz'][1]} ${ci['depth_xyz'][2]}" rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+
+    <xacro:if value="$(arg include_camera_internal_frames)">
+      <xacro:cam_sub_frame cam="${name}" sub="infra1" xyz="${ci['infra1_xyz']}"/>
+      <xacro:cam_sub_frame cam="${name}" sub="infra2" xyz="${ci['infra2_xyz']}"/>
+      <xacro:cam_sub_frame cam="${name}" sub="color"  xyz="${ci['color_xyz']}"/>
+      <xacro:if value="${cfg['camera_devices'][name]['has_imu']}">
+        <xacro:cam_sub_frame cam="${name}" sub="imu"    xyz="${ci['imu_xyz']}" optical="false"/>
+      </xacro:if>
+    </xacro:if>
+  </xacro:macro>
+
+  <xacro:d435i name="front_camera"/>
+  <xacro:d435i name="rear_camera"/>
+
+  <!-- ====================== downward ToF (altitude / landing sensor only) ====================== -->
+  <xacro:property name="tof_e" value="${ext['downward_tof']}"/>
+  <link name="downward_tof_link">
+    <visual>
+      <geometry><box size="${comp['downward_tof']['size'][0]} ${comp['downward_tof']['size'][1]} ${comp['downward_tof']['size'][2]}"/></geometry>
+      <material name="carbon"/>
+    </visual>
+    <xacro:box_inertial m="${comp['downward_tof']['mass']}"
+        sx="${comp['downward_tof']['size'][0]}" sy="${comp['downward_tof']['size'][1]}" sz="${comp['downward_tof']['size'][2]}"/>
+  </link>
+  <joint name="downward_tof_joint" type="fixed">
+    <parent link="${tof_e['parent']}"/><child link="downward_tof_link"/>
+    <origin xyz="${tof_e['xyz'][0]} ${tof_e['xyz'][1]} ${tof_e['xyz'][2]}"
+            rpy="${radians(tof_e['rpy_deg'][0])} ${radians(tof_e['rpy_deg'][1])} ${radians(tof_e['rpy_deg'][2])}"/>
+  </joint>
+
+  <!-- ====================== MB1242 ultrasonic rangefinders (front / rear) ====================== -->
+  <xacro:macro name="sonar" params="name">
+    <xacro:property name="s_e" value="${ext[name]}"/>
+    <link name="${name}_link">
+      <visual>
+        <geometry><box size="${comp[name]['size'][0]} ${comp[name]['size'][1]} ${comp[name]['size'][2]}"/></geometry>
+        <material name="carbon"/>
+      </visual>
+      <xacro:box_inertial m="${comp[name]['mass']}"
+          sx="${comp[name]['size'][0]}" sy="${comp[name]['size'][1]}" sz="${comp[name]['size'][2]}"/>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="${s_e['parent']}"/><child link="${name}_link"/>
+      <origin xyz="${s_e['xyz'][0]} ${s_e['xyz'][1]} ${s_e['xyz'][2]}"
+              rpy="${radians(s_e['rpy_deg'][0])} ${radians(s_e['rpy_deg'][1])} ${radians(s_e['rpy_deg'][2])}"/>
+    </joint>
+  </xacro:macro>
+  <xacro:sonar name="front_sonar"/>
+  <xacro:sonar name="rear_sonar"/>
+
+</robot>

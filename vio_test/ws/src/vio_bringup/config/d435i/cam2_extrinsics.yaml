@@ -1,0 +1,6 @@
+# Pose of the second camera (D435, frame camera2_link) in the D435i frame camera_link.
+# realsense *_link frames: x forward, y left, z up. Angles in degrees, applied roll->pitch->yaw (fixed axes).
+# MEASURE THIS ON YOUR MOUNT. Default = D435 mounted 6 cm directly below the D435i, facing the same way.
+# Check in RViz (dual:=true): where the fields of view overlap, the two point clouds must line up.
+camera_link_to_camera2_link_xyz: [0.0, 0.0, -0.06]
+camera_link_to_camera2_link_rpy_deg: [0.0, 0.0, 0.0]

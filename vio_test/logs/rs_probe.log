@@ -1,0 +1,42 @@
+[INFO] [launch]: All log files can be found below /home/bojithakash68/.ros/log/2026-12-16-15-50-33-001153-bojithakash68-42772
+[INFO] [launch]: Default logging verbosity is set to INFO
+[33mWarning: Parameter 'depth_module.emitter_enabled' is not supported. Supported parameters are:
+['accel_fps', 'accelerate_gpu_with_glsl', 'align_depth.enable', 'angular_velocity_cov', 'base_frame_id', 'camera_name', 'camera_namespace', 'clip_distance', 'colorizer.enable', 'config_file', 'decimation_filter.enable', 'decimation_filter.filter_magnitude', 'depth_mapping_camera.labeled_point_cloud_profile', 'depth_mapping_camera.occupancy_profile', 'depth_module.color_format', 'depth_module.color_profile', 'depth_module.depth_format', 'depth_module.depth_profile', 'depth_module.enable_auto_exposure', 'depth_module.exposure', 'depth_module.exposure.1', 'depth_module.exposure.2', 'depth_module.gain', 'depth_module.gain.1', 'depth_module.gain.2', 'depth_module.hdr_enabled', 'depth_module.infra1_format', 'depth_module.infra2_format', 'depth_module.infra_format', 'depth_module.infra_profile', 'depth_module.inter_cam_sync_mode', 'device_type', 'diagnostics_period', 'disparity_filter.enable', 'enable_accel', 'enable_color', 'enable_depth', 'enable_gyro', 'enable_infra', 'enable_infra1', 'enable_infra2', 'enable_labeled_point_cloud', 'enable_motion', 'enable_occupancy', 'enable_rgbd', 'enable_safety', 'enable_sync', 'gyro_fps', 'hdr_merge.enable', 'hole_filling_filter.enable', 'initial_reset', 'json_file_path', 'linear_accel_cov', 'log_level', 'motion_fps', 'occupancy_occupied_threshold', 'output', 'pointcloud.allow_no_texture_points', 'pointcloud.enable', 'pointcloud.ordered_pc', 'pointcloud.stream_filter', 'pointcloud.stream_index_filter', 'publish_tf', 'reconnect_timeout', 'rgb_camera.color_format', 'rgb_camera.color_profile', 'rgb_camera.enable_auto_exposure', 'rosbag_filename', 'rosbag_loop', 'rotation_filter.enable', 'rotation_filter.rotation', 'safety_camera.safety_mode', 'serial_no', 'spatial_filter.enable', 'temporal_filter.enable', 'tf_prefix', 'tf_publish_rate', 'unite_imu_method', 'usb_port_id', 'wait_for_device_timeout'][0m
+[INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+[INFO] [realsense2_camera_node-1]: process started with pid [42776]
+[realsense2_camera_node-1] [0m[INFO] [1797416433.346562513] [camera.camera]: RealSense ROS v4.59.1[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.346705540] [camera.camera]: Built with LibRealSense v2.59.1[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.346720611] [camera.camera]: Running with LibRealSense v2.59.1[0m
+[realsense2_camera_node-1]  16/12 15:50:33,347 WARNING [138907118999232] (context.cpp:42) No valid configuration file found at : /home/bojithakash68/.realsense-config.json loading defaults
+[realsense2_camera_node-1] [0m[INFO] [1797416433.556383872] [camera.camera]: Device with serial number 261222076604 was found.
+[realsense2_camera_node-1] [0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.556492712] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.556508774] [camera.camera]: Device with name RealSense D435I was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.556710892] [camera.camera]: Device with port number 2-2 was found.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.556725332] [camera.camera]: Device USB type: 3.2[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.556742095] [camera.camera]: Starting device RealSense D435I (Product ID: 0x0B3A)[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.556804471] [camera.camera]: getParameters...[0m
+[realsense2_camera_node-1] [33m[WARN] [1797416433.557252998] [camera.camera]: For the 'unite_imu_method' param update to take effect, re-enable either gyro or accel stream.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.565275330] [camera.camera]: JSON file is not provided[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.565393183] [camera.camera]: Device Name: RealSense D435I[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.565407212] [camera.camera]: Device Serial No: 261222076604[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.565418598] [camera.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-2/2-2:1.0/video4linux/video4[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.565453906] [camera.camera]: Device FW version: 5.17.3.10[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.565466163] [camera.camera]: Device Product ID: 0x0B3A[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.565476557] [camera.camera]: Sync Mode: Off[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.653388964] [camera.camera]: Set ROS param depth_module.depth_profile to default: 848x480x30[0m
+[realsense2_camera_node-1] [33m[WARN] [1797416433.653739847] [camera.camera]: re-enable the stream for the change to take effect.[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.657838178] [camera.camera]: Set ROS param rgb_camera.color_profile to default: 1280x720x30[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.658530211] [camera.camera]: Set ROS param gyro_fps to default: 200[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.658580560] [camera.camera]: Set ROS param accel_fps to default: 100[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.661550969] [camera.camera]: Stopping Sensor: Depth Module[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.661617741] [camera.camera]: Stopping Sensor: Motion Module[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.712624359] [camera.camera]: Starting Sensor: Depth Module[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.715904023] [camera.camera]: Open profile: stream_type: Infra(1), Format: Y8, Width: 640, Height: 360, FPS: 60[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.716042664] [camera.camera]: Open profile: stream_type: Infra(2), Format: Y8, Width: 640, Height: 360, FPS: 60[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.739453468] [camera.camera]: Starting Sensor: Motion Module[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.741991331] [camera.camera]: Open profile: stream_type: Accel(0)Format: MOTION_XYZ32F, FPS: 100[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.742086993] [camera.camera]: Open profile: stream_type: Gyro(0)Format: MOTION_XYZ32F, FPS: 200[0m
+[realsense2_camera_node-1] [0m[INFO] [1797416433.751583024] [camera.camera]: RealSense Node Is Up![0m
+[realsense2_camera_node-1] [33m[WARN] [1797416433.803021806] [camera.camera]: frame's time domain is HARDWARE_CLOCK. Timestamps may reset periodically.[0m
+[realsense2_camera_node-1]  16/12 15:52:57,384 WARNING [138906884368064] (global_timestamp_reader.cpp:409) time_diff_keeper: clock fit re-based from rejected-sample window after 60 consecutive innovation-gate rejections

@@ -1,0 +1,6 @@
+Starting >>> vio_core
+Starting >>> vio_mapper
+Starting >>> ov_msckf
+Starting >>> vio_validation
+Finished <<< vio_validation [3.31s]
+Finished <<< vio_core [3.48s]

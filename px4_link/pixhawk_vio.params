@@ -1,0 +1,22 @@
+# REAL PIXHAWK: parameters that make PX4 fly on the VIO. The estimator values are the ones the SITL airframe uses. QGroundControl: Vehicle Setup > Parameters > Tools > Load from file, then reboot.
+# NOT applied automatically and NOT tested on hardware: save your current parameters first, props OFF for the first checks (README.md in this folder).
+# --- EKF2 on vision: horizontal position (1) + height (2) + yaw (8). Velocity is not sent. GPS / baro / mag off: the VIO yaw is the heading.
+1	1	EKF2_EV_CTRL	11	6
+1	1	EKF2_HGT_REF	3	6
+1	1	EKF2_GPS_CTRL	0	6
+1	1	EKF2_BARO_CTRL	0	6
+1	1	EKF2_MAG_TYPE	5	6
+1	1	EKF2_EV_DELAY	0	9
+1	1	EKF2_EV_NOISE_MD	1	6
+1	1	EKF2_EVP_NOISE	0.05	9
+1	1	EKF2_EVA_NOISE	0.05	9
+# --- D435i IMU relative to the Pixhawk, FRD metres (x forward, y RIGHT, z DOWN) = mount.yaml with y and z negated. MEASURE. Your saved d1 parameters have 0.09 / -0.025 / 0.09.
+1	1	EKF2_EV_POS_X	0.125	9
+1	1	EKF2_EV_POS_Y	0.0	9
+1	1	EKF2_EV_POS_Z	-0.033	9
+1	1	COM_ARM_WO_GPS	1	6
+# --- uXRCE-DDS on TELEM2 (102). TELEM2 is MAVLink in your saved d1 parameters: MAV_1_CONFIG 0 frees the port. Time sync must stay ON (1) on hardware (0 only in SITL).
+1	1	MAV_1_CONFIG	0	6
+1	1	UXRCE_DDS_CFG	102	6
+1	1	SER_TEL2_BAUD	921600	6
+1	1	UXRCE_DDS_SYNCT	1	6

@@ -1,0 +1,24 @@
+Starting >>> ov_msckf
+--- stderr: ov_msckf
+In file included from /home/bojithakash68/vio_test/ws/src/open_vins/ov_msckf/src/ros/ROSVisualizerHelper.cpp:22:
+/home/bojithakash68/vio_test/ws/src/open_vins/ov_msckf/src/ros/ROSVisualizerHelper.h:37:10: fatal error: tf2_geometry_msgs/tf2_geometry_msgs.h: No such file or directory
+   37 | #include <tf2_geometry_msgs/tf2_geometry_msgs.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/ov_msckf_lib.dir/build.make:244: CMakeFiles/ov_msckf_lib.dir/src/ros/ROSVisualizerHelper.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /home/bojithakash68/vio_test/ws/src/open_vins/ov_msckf/src/ros/ROS2Visualizer.cpp:25:
+/home/bojithakash68/vio_test/ws/src/open_vins/ov_msckf/src/ros/ROSVisualizerHelper.h:37:10: fatal error: tf2_geometry_msgs/tf2_geometry_msgs.h: No such file or directory
+   37 | #include <tf2_geometry_msgs/tf2_geometry_msgs.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/ov_msckf_lib.dir/build.make:230: CMakeFiles/ov_msckf_lib.dir/src/ros/ROS2Visualizer.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:145: CMakeFiles/ov_msckf_lib.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2
+---
+Failed   <<< ov_msckf [1.40s, exited with code 2]
+
+Summary: 0 packages finished [1.60s]
+  1 package failed: ov_msckf
+  1 package had stderr output: ov_msckf
+  1 package not processed

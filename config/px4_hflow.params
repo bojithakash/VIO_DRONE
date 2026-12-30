@@ -1,0 +1,19 @@
+# PX4 parameters for a BOTTOM-FACING optical-flow module (H-Flow) - import in QGroundControl: Vehicle Setup > Parameters > Tools > Load from file.
+# Format: vehicle-id  component-id  name  value  type (6 = INT32, 9 = REAL32).  Lines starting with '#' are ignored by QGC.
+# The sensor is wired to the PIXHAWK (not to this computer); PX4 EKF2 fuses it. NOTHING in the ROS stack, VIO or planners reads or depends on it.
+# NOT applied automatically. Reboot the Pixhawk after loading. Verify every value for YOUR module/firmware (names are for PX4 1.14/1.15).
+#
+# --- active: enable flow fusion, sensor looks straight down --------------------------------------------------------
+1	1	EKF2_OF_CTRL	1	6
+1	1	SENS_FLOW_ROT	0	6
+# --- MEASURE AND SET (offset of the flow sensor from the vehicle centre of gravity, metres, body FRD: x fwd, y right, z down) ---
+# 1	1	EKF2_OF_POS_X	0.00	9
+# 1	1	EKF2_OF_POS_Y	0.00	9
+# 1	1	EKF2_OF_POS_Z	0.05	9
+# --- only if the module has a distance sensor and it is enabled/configured on the Pixhawk: use it as height aid -----------------
+# 1	1	EKF2_RNG_CTRL	1	6
+#
+# --- FOR INFORMATION: your saved snapshot ("~/params/d1 params.params") has vision fusion OFF. For VIO flight PX4 must consume /fmu/in/vehicle_visual_odometry: ---
+# 1	1	EKF2_EV_CTRL	15	6      (horizontal pos + vertical pos + velocity + yaw from the VIO)
+# 1	1	EKF2_HGT_REF	3	6      (height reference = vision; flow/range then act as aids)
+# Left commented on purpose: change them only after the bench checks (props off).

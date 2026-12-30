@@ -1,0 +1,9 @@
+# labels drawn in RViz over each gate
+hint: "Gates (x, clear width): 1.5 m @ x=3.0  1.4 m @ x=5.5  1.3 m @ x=8.0  1.2 m @ x=10.5  1.1 m @ x=13.0  1.0 m @ x=15.5.  Goals on y=0, one past each gate: x=4.25  x=6.75  x=9.25  x=11.75  x=14.25  x=16.75"
+labels:
+  - {text: "1.5 m", x: 2.65, y: 0.0}
+  - {text: "1.4 m", x: 5.15, y: 0.0}
+  - {text: "1.3 m", x: 7.65, y: 0.0}
+  - {text: "1.2 m", x: 10.15, y: 0.0}
+  - {text: "1.1 m", x: 12.65, y: 0.0}
+  - {text: "1.0 m", x: 15.15, y: 0.0}

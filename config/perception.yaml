@@ -1,0 +1,43 @@
+# Level 7 - dynamic obstacle perception. Tags: [ASSUMED] placeholder to tune/measure.
+perception:
+  map_frame: map
+  scan_topics: {front_camera: /mapping/front_scan, rear_camera: /mapping/rear_scan}    # published per integrated scan by mapping_node
+  cluster:
+    radius_m: 0.25                       # single-linkage distance between points of one object (points are voxel-filtered at 0.10 m)
+    min_points: 5                        # smaller clusters are noise
+    max_range_m: 6.0
+  dynamic_candidate:
+    min_evidence_points: 3               # points of the cluster that landed in confidently-free space
+    max_extent_m: 2.5                    # larger clusters (walls, merged scenery) are never moving candidates. Limit: a door attached to a wall is not detected
+  tracker:
+    gate_m: 0.8
+    meas_sigma_m: 0.15
+    accel_sigma: 2.0                     # [ASSUMED]
+    init_vel_sigma: 1.5
+    confirm_hits: 4
+    confirm_age_s: 0.4
+    v_moving: 0.30                       # [ASSUMED]
+    v_std_max: 0.40
+    max_coast_confirmed_s: 4.0         # [2026-11-11] was 1.5: a person walking past the drone is outside both camera cones for ~2 s; keep predicting him meanwhile
+    max_coast_tentative_s: 0.5
+    max_tracks: 30
+    evidence_timeout_s: 3.0              # track dropped when its last motion evidence (or birth, if none) is older than this: static clutter dies
+    min_track_evidence: 2                # evidence-bearing updates needed before a track may be called MOVING
+  risk:
+    horizon_s: 3.0
+    step_s: 0.1
+    safety_margin_m: 0.3                 # [ASSUMED] on top of drone footprint radius (read from drone_three.yaml) + object radius
+    ego_pos_sigma_m: 0.10                # [ASSUMED] replace by VIO covariance (Level 4)
+    ego_vel_sigma: 0.30                  # [ASSUMED]
+    ttc_high_s: 1.5
+    ttc_medium_s: 3.0
+    p_high: 0.50
+    p_medium: 0.20
+    p_low: 0.05
+    low_separation_m: 1.0
+  plausibility:                          # [2026-11-19] tracks failing this are dropped before anything uses them (planner evasion, speed governor, risk)
+    min_center_z_m: 0.05                 # centre below the floor = phantom (a standing person's centre is ~0.9 m)
+    max_center_z_m: 3.2
+    max_pos_std_m: 0.8                   # real tracks are localised to ~0.1-0.4 m; the phantom had 1.05 m
+  ego_velocity: {window_s: 0.5, min_samples: 4, min_span_s: 0.25}
+  publish: {hz: 10.0, obstacle_fresh_s: 0.4}

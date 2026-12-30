@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>drone_three_fast</name><version>1.0.0</version>
+  <description>C++ kernels for the hot loops of local_mppi, field and voxel_map: same arithmetic, same results. Without it the Python code runs as before</description>
+  <maintainer email="user@example.com">drone_1.5.2</maintainer><license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend><buildtool_depend>ament_cmake_python</buildtool_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

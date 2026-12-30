@@ -1,0 +1,52 @@
+# Sensor mount extrinsics: body frame (base_link, FLU) -> sensor link.  The ONLY place these numbers live.
+# xyz in metres, rpy in DEGREES (URDF convention R = Rz(yaw) Ry(pitch) Rx(roll)).
+# With this convention a POSITIVE pitch rotates the sensor's +x (viewing) axis DOWNWARD.
+# Every value is [ASSUMED] until measured on the real airframe (Level 16 procedure).
+# front_camera and rear_camera are independent entries; editing one never changes the other (tested).
+
+front_camera:
+  parent: base_link
+  xyz: [0.125, 0.0, 0.020]
+  rpy_deg: [0.0, 10.0, 0.0]          # [SPEC] 10 degree downward tilt
+  role: primary_vio
+
+rear_camera:
+  parent: base_link
+  xyz: [-0.125, 0.0, 0.020]
+  rpy_deg: [0.0, 0.0, 180.0]         # [SPEC] straight backwards
+  role: rear_perception
+
+downward_tof:
+  parent: base_link
+  xyz: [0.0, 0.0, -0.085]
+  rpy_deg: [0.0, 90.0, 0.0]          # [SPEC] vertically downwards
+  role: altitude_only                # never a scanning LiDAR, never a VIO replacement
+
+# MB1242 I2CXL-MaxSonar-EZ4 ultrasonic rangefinders [USER 2026-11-27]. One beam each, +x of the link = beam axis. They measure ONE range along the
+# beam; they never produce a map by themselves and never replace the depth cameras. Mounted below each D435(i) so the camera does not see the sonar body.
+front_sonar:
+  parent: base_link
+  xyz: [0.135, 0.0, -0.030]          # [ASSUMED] below the front camera (camera z 0.020, half-height 0.0125); measure on the real frame
+  rpy_deg: [0.0, 0.0, 0.0]           # level, straight ahead (no camera tilt)
+  role: proximity_range
+
+rear_sonar:
+  parent: base_link
+  xyz: [-0.135, 0.0, -0.030]         # [ASSUMED] mirror of the front sonar
+  rpy_deg: [0.0, 0.0, 180.0]         # straight backwards
+  role: proximity_range
+
+imu:                                 # Pixhawk 6X IMU frame (flight controller attitude reference)
+  parent: pixhawk_6x_link
+  xyz: [0.0, 0.0, 0.0]
+  rpy_deg: [0.0, 0.0, 0.0]           # [ASSUMED] FC mounted arrow-forward; set the real PX4 SENS_BOARD_ROT if different
+
+# Offsets of the D435i's internal sensors relative to <camera>_link (the depth/infra1 frame), FLU, metres.
+# The REAL driver (realsense-ros) publishes these itself from device calibration – on hardware the xacro argument
+# include_camera_internal_frames:=false is used so TF is not published twice. These numbers are only for simulation.
+d435i_internal:
+  infra1_xyz: [0.0, 0.0, 0.0]
+  infra2_xyz: [0.0, -0.050, 0.0]     # [SPEC-ish] 50 mm stereo baseline; infra2 is the RIGHT imager (-y)
+  depth_xyz:  [0.0, 0.0, 0.0]
+  color_xyz:  [0.0, 0.015, 0.0]      # UNVERIFIED – replace with device extrinsics (rs-enumerate-devices -c) at Level 3
+  imu_xyz:    [0.0, 0.0, 0.0]        # UNVERIFIED – replace with device extrinsics at Level 3

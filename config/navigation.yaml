@@ -1,0 +1,154 @@
+# Level 9 - global 3D planner. Tags: [ASSUMED] placeholder, replace by measurement; [SPEC] user spec.
+# Footprint radius is NOT here: it is computed from config/drone_three.yaml (motor radius + propeller radius = 0.387 m) so there is one source.
+navigation:
+  map_frame: map
+  # [USER 2026-11-11 'it hesitates at the gap'] planning footprint radius. Circle of the full prop-tip envelope is 0.387 m (arm 0.26 + prop 0.127) and needs 0.914 m of gap with the margins below
+  # (4 cm slack in a 1.0 m gap: sampling noise made nearly every trajectory infeasible -> stops). Flying nose-along-route (yaw_policy path) the LATERAL half-width is
+  # 0.26 x sin(45 deg + heading error) + 0.127 = 0.311 m at 0 deg, 0.363 m at 20 deg, 0.378 m at 30 deg. 0.36 m + the 0.07 m margin (0.02 + 0.05) covers a 30 deg heading error.
+  footprint_radius_m: 0.36
+  # [USER 2026-11-10] fly at ONE height and navigate on a 2D map: '2d' = planner2d_node (persistent 2D map /map_global, RViz 2D Goal Pose, goals may be
+  # in unexplored space); '3d' = the Level 9 3D planner below. In both modes the local planner avoids obstacles with the 3D map + moving tracks + glass.
+  # [USER 2026-11-13 'use the voxl obstacle avoidance and global planner'] 'rrt3d' = planner_rrt_node: RRT-Connect + two-level pruning over the whole explored area in 3D
+  # (the method of ModalAI voxl-mapper, written for this project - their code may only be used on ModalAI hardware). The route climbs over / dives under obstacles,
+  # so in this mode the local planner's fixed_altitude_m is ignored (free in height). Back to the fixed-height 2D planner: set 2d.
+  global_planner_mode: 2d
+  rrt3d:                               # drone_three_planner.rrt3d.Rrt3DConfig
+    bounds_m: [-20.0, 60.0, -20.0, 20.0, -0.2, 3.8]   # = mapping.yaml global_map.bounds_m
+    resolution_m: 0.10
+    body_half_height_m: 0.20           # [ASSUMED] legs 0.17 m below base_link, propeller plane above
+    safety_margin_m: 0.10              # + footprint radius + half a voxel = 0.51 m sideways, 0.28 m up/down
+    z_min_m: 0.45                      # flight band (absolute map z; floor 0, ceilings seen by the cameras are obstacles anyway)
+    z_max_m: 2.5
+    flight_altitude_m: 1.0             # preferred height: 70 % of the samples are drawn here, so the route is level wherever it can be
+    level_sample_fraction: 0.7
+    rrt_min_distance_m: 0.3            # step of the tree extension
+    rrt_max_runtime_s: 1.5             # search time budget; NO_PATH after it (retried every replanning period)
+    rrt_prune_iterations: 150
+    sample_margin_m: 6.0
+    goal_snap_m: 0.8
+    replan_off_path_m: 1.5             # the planned route is KEPT; a new search runs for a new goal, a blocked route, or when the vehicle is this far off it
+    dynamic_exclusion_m: 0.4           # voxels this close to a moving track are not obstacles for the route (the local planner avoids people)
+  voa:                                 # drone_three_planner.voa (method of ModalAI voxl-vision-hub VOA, own code): nearest obstacle in 72 direction slices from the depth points
+    enabled: true
+    slices: 72
+    bin_depth_m: 0.15
+    min_dist_m: 0.25                   # closer = the airframe itself
+    max_dist_m: 6.0
+    lower_bound_m: 0.30                # height band around the vehicle
+    upper_bound_m: 0.30
+    threshold: 3                       # points a distance ring needs to count (noise rejection)
+    memory_s: 1.0                      # obstacles that left the cameras' view are remembered this long
+    send_rate_hz: 10.0
+    send_to_px4: true                  # /fmu/in/obstacle_distance; PX4 Collision Prevention acts on it only in manual POSITION mode with CP_DIST > 0
+    enable_speed_limit: false          # offboard flight: speed <= what still stops before the obstacle in the direction of travel
+    cone_deg: 12.0                     # [2026-11-19] was 20: walls beside the route (tunnel, doorways) must not throttle the speed ... looking at the slices within this angle of the direction of travel
+    standoff_extra_m: 0.05             # stop this far outside the collision radius
+    min_speed_m_s: 0.6                 # [USER 2026-11-19 hesitation] was 0.2: the limit never goes below this (no creep to a crawl); the hard stop stays the local planner's braking-distance invariant
+  planner2d:                           # drone_three_planner.planner2d.Nav2DConfig
+    resolution_m: 0.10                 # must equal the mapping node's /map cell (mapping.yaml grid_2d, factor 1)
+    bounds_m: [-20.0, 60.0, -20.0, 20.0]   # [USER 2026-11-24 30 m tunnel] was +-20 m: goals beyond x=20 were GOAL_OUTSIDE; 800 x 400 cells
+    planning_resolution_m: 0.10        # [2026-11-10 shortest route] was 0.20: 0.2 m cells thicken thin walls/door edges and forced detours (15.6 m vs 8.2 m on the live map)
+    safety_margin_m: 0.05              # [2026-11-10] = local planner margin: the 2D route must fit the 1.2 m doorways (0.10 + half a cell needed 1.17 m and closed them);
+    quantization_allowance: false      #   the local planner (0.1 m voxels) does the actual collision checking
+    unknown_cost: 1.1                  # [2026-11-10 shortest route] unexplored cells nearly as cheap as free ones (was 1.5); the local planner still only flies through what the cameras saw
+    clearance_pref_m: 0.3              # [shortest route] soft keep-away band beyond the hard inflation (was 0.5)
+    clearance_weight: 0.5              # [shortest route] was 2.0: routes no longer bow out to the middle of rooms; hard inflation still keeps the body clear
+    goal_snap_m: 0.8
+    max_expansions: 300000
+    flight_altitude_m: 1.0             # [USER] fixed flight height; must match flight_controller.yaml takeoff/goal altitude and local.fixed_altitude_m
+    dynamic_exclusion_m: 0.4
+  exploration:                         # drone_three_planner.explorer2d_node
+    auto_explore: true                 # false: only fly to operator goals (RViz 2D Goal Pose)
+    autostart: true                    # request /mission/start when pre-flight passes (sim convenience; keep false on hardware)
+    speed_m_s: 0.7                     # [USER 2026-11-10 'move it fast'] operator speed cap (governor + braking-distance invariant still slow it near obstacles)
+    min_frontier_cells: 8
+    distance_weight: 0.3               # utility = size [m of frontier cells x res] - weight x distance [m]
+    min_goal_distance_m: 0.6
+    reach_tolerance_m: 0.45
+    progress_m: 0.3
+    stall_s: 30.0
+    fail_after_s: 10.0                 # frontier goal: planner failing this long -> skipped
+    operator_fail_after_s: 30.0        # operator (RViz) goal: only dropped when the planner cannot find a path this long; never for slowness
+    goal_timeout_s: 120.0
+    blacklist_s: 120.0
+    blacklist_radius_m: 0.8
+    done_after_s: 20.0
+    map_save_dir: run/maps             # .pgm/.yaml (map_server format) + .png when exploration completes; relative = process cwd
+  planner:
+    algorithm: astar                   # astar | weighted_astar | dstar_lite   (see docs/NAVIGATION_GUIDE.md for the comparison)
+    heuristic_weight: 1.5              # used by weighted_astar only (path cost <= weight x optimal)
+    planning_resolution_m: 0.2         # coarser than the 0.1 m voxel map (CPU); must be a multiple of the voxel size
+    body_half_height_m: 0.20           # [ASSUMED] vertical half extent of the vehicle (legs 0.17 below base_link + propeller plane above)
+    safety_margin_m: 0.10              # [ASSUMED] added to the footprint radius for inflation
+    quantization_allowance: true       # + half a planning cell (0.1 m): obstacles are known only to one cell; without it the margin is silently consumed
+    unknown_policy: blocked            # blocked (default, safe) | free (exploration experiments ONLY; never for flight)
+    z_min_m: 0.5                       # [ASSUMED] flight height band (absolute map z; floor at 0)
+    z_max_m: 2.5
+    clearance_pref_m: 0.5              # soft cost decays over this distance beyond the inflation radius
+    clearance_weight: 2.0
+    max_expansions: 400000
+    smoothing: true
+    approach_unreachable_goal: true    # goal in unobserved/blocked space: fly (through observed free space only) to the closest reachable point, re-plan as the map grows. Result PARTIAL, never 'goal reached'
+    approach_min_progress_m: 0.5
+  dynamics:                            # [ASSUMED] placeholders: NO propulsion data exists yet (config/drone_three.yaml has no thrust-to-weight)
+    max_horizontal_speed: 1.0          # [USER 2026-11-11 'make the drone faster'] was 2.0
+    max_vertical_speed: 1.0
+    max_acceleration: 1.0              # was 2.0
+    max_deceleration: 1.0              # [2026-11-11] planning decel (arrival / corner speed profile): the autopilot achieves ~1.1-1.5 m/s^2, 3.0 overshot a goal by 1.8 m at 2 m/s
+    min_corner_speed: 0.3
+    min_turn_radius: 0.5
+  replanning:
+    period_s: 1.0                      # periodic re-plan while a goal is active
+    max_map_age_s: 2.0                 # older map snapshots are refused (STALE_MAP) and any published path is withdrawn
+    publish_path_hz: 2.0
+
+  local:                               # Level 10 - local MPPI trajectory planner (drone_three_planner.local_mppi)
+    fixed_altitude_m: 1.0              # [USER 2026-11-10] hold this height in every rollout (null = free 3D motion)
+    rate_hz: 20.0
+    dt: 0.08                           # prediction step [s]
+    horizon_steps: 25                  # 2.0 s horizon
+    samples: 512
+    iterations: 2
+    lam_frac: 0.15                     # MPPI temperature as a fraction of the feasible-cost spread
+    sigma_acc: 1.5                     # sampling noise on acceleration [m/s^2] (was 3.0: calmer samples, smoother averaged plan)
+    safety_margin_m: 0.02              # [USER 2026-11-11 'pass a 1 m gap'] was 0.05; needs gap >= 2 x (0.387+0.02+0.05) = 0.914 m
+    quantization_allowance_m: 0.02     # [USER 2026-11-11 'hesitating to go into the 1 m gap'] was 0.05 (0.1 originally): collision radius 0.36+0.02+0.02 = 0.40 m leaves one full voxel (0.10 m) per side in a 1.0 m gap; with 0.07 m voxel noise made every trajectory infeasible at the gap mouth (STATE_UNSAFE -> stop)
+    reaction_time_s: 0.25              # [ASSUMED] control latency + tracking lag added to every stopping-distance computation
+    speed_margin: 0.15                 # [ASSUMED] planned speed limit = governor cap - margin (tracking overshoot)
+    max_yaw_rate: 1.0                  # [ASSUMED] rad/s
+    max_yaw_accel: 8.0                 # [ASSUMED] rad/s^2
+    yaw_policy: path                   # [USER 2026-11-10 'go front facing'] path: nose on the route ahead at any speed, turn in place first if > yaw_align_deg off | velocity | hold
+    yaw_lookahead_m: 1.0
+    yaw_align_deg: 120.0               # [USER 2026-11-19 'not to hesitate anywhere'] was 45: the vehicle braked to ~0 and spun in place at every bend; now it turns while flying and only stops for a near U-turn ...
+    yaw_resume_deg: 70.0               # [2026-11-19] was 15: ... and flies again once within 70 deg (hysteresis kept) (hysteresis: no stop-go flapping)
+    w_jerk: 2.0                        # [2026-11-10 smooth flight] default 0.1: penalise jerky acceleration sequences
+    evade_range_m: 1.0                 # [USER 2026-11-11 'not doing dynamic obstacle avoidance'] hovering at the goal used to return GOAL_REACHED and never plan: a person walked into it (0.65 m centre distance, contact 0.61). Now it sidesteps
+    evade_horizon_s: 2.0               # [2026-11-13 'goal hold not working perfectly'] a hold is left only for what a moving object does within 2 s (was 3 s) ...
+    evade_sigma_cap_m: 0.4             # ... and prediction uncertainty adds at most this to the keep-out distance (was unbounded: ~1.8 m => left the goal for a walker passing 2.5 m away)
+    goal_tolerance_m: 0.12             # [USER 2026-11-11 "go there perfectly"] stop only within 12 cm of the goal (was 0.4, 0.25 originally); the arrival speed law prevents orbiting
+    goal_speed_m_s: 0.2                # was 0.5
+    arrival_gain: 0.35                 # [2026-11-11 'fix the overshoot'] HARD cap: speed <= 0.25 + 0.35 x distance left (0.6 m/s at 1 m, 1.1 at 2.4 m). 0.5 needed braking the autopilot lagged behind: it arrived at 1.2-1.4 m/s
+    arrival_floor_m_s: 0.25
+    w_cross: 15.0                      # [2026-11-11 'hesitates at the gap'] default 6: keep to the (clearance-centred) route; it drifted 0.4 m off before a 1 m gap
+    soft_dist_m: 0.3                   # default 0.6: soft wall repulsion shorter so walls do not push/slow the vehicle in a gap
+    w_a0: 6.0                          # default 1.5: penalise changing the first command between cycles
+    max_state_age_s: 0.3
+    glass_stale_s: 2.0                 # glass_detections arrive at 2 Hz: older than this they are ignored (the cap must not flicker)
+    camera_health_stale_s: 3.0         # CameraHealth is a low-rate event stream: older than this the camera counts as STALE (speed governor)
+    require_vio_quality: true          # Level 4 (VIO adapter) is incomplete: no /vio/tracking_quality exists yet. true => the governor commands zero speed without it
+    governor:                          # [ASSUMED] all placeholders (drone_three_planner.governor)
+      v_max: 0.8                         # [USER 2026-11-11] was 2.0
+      obstacle_slow_dist_m: 0.6          # [2026-11-10] was 1.5: in open space speed only drops when something is within 0.8 m ahead
+      obstacle_min_frac: 1.0             # [USER 2026-11-19 'remove the hesitation, obstacle near is fine'] was 0.7: no governor slowdown near obstacles. Safety is unchanged: the MPPI braking-distance invariant + VOA stop-before-obstacle limit still apply
+      glass_speed: 0.5
+      glass_radius_m: 2.5
+      narrow_width_m: 0.55               # [2026-11-10] corridor width = free space for the drone CENTRE = physical gap - 2 x collision radius (0.54 m) = gap - 1.07 m.
+                                         #   0.55 => physical gaps under ~1.6 m (doorways, 1 m passages). The old 1.6 meant any gap under ~2.7 m: slow 25 % of the time.
+      narrow_speed: 0.75                 # [USER 2026-12-16 'enter the 1 m gap without hesitation'] was 0.65 (0.5 before 12-04); v_max is 0.8 so the gap slowdown is now only 0.05. Glass cap is off (use_glass_detection false). UNTESTED: 0.8 (2026-11-30) broke entering the round tunnel, so this is a step, not a jump. If the tunnel entry breaks, go back to 0.5
+      vio_ok: 0.7
+      vio_min: 0.3
+      camera_degraded_frac: 1.0
+      risk_medium_frac: 1.0              # [USER 2026-11-19 hesitation] was 0.5: medium collision risk no longer halves the speed (the MPPI still keeps clear of predicted objects)
+      risk_high_frac: 1.0                # [2026-11-19] was 0.2
+      rise_rate: 6.0                     # [2026-11-11] was 0.5 m/s per s: after a narrow spot / obstacle the cap crept back up for seconds (looked like hesitation)
+      stale_input_s: 0.5

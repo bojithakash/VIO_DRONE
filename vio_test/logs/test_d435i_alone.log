@@ -1,0 +1,41 @@
+[INFO] [launch]: All log files can be found below /home/bojithakash68/.ros/log/2026-12-17-14-59-41-757795-bojithakash68-296338
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [realsense2_camera_node-1]: process started with pid [296342]
+[realsense2_camera_node-1] [INFO] [1797499781.916970842] [camera.camera]: RealSense ROS v4.59.1
+[realsense2_camera_node-1] [INFO] [1797499781.917026798] [camera.camera]: Built with LibRealSense v2.59.1
+[realsense2_camera_node-1] [INFO] [1797499781.917033309] [camera.camera]: Running with LibRealSense v2.59.1
+[realsense2_camera_node-1] [INFO] [1797499782.166115331] [camera.camera]: Device with serial number 261222076604 was found.
+[realsense2_camera_node-1] 
+[realsense2_camera_node-1] [INFO] [1797499782.166175955] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.
+[realsense2_camera_node-1] [INFO] [1797499782.166186331] [camera.camera]: Device with name RealSense D435I was found.
+[realsense2_camera_node-1] [INFO] [1797499782.166370578] [camera.camera]: Device with port number 2-2 was found.
+[realsense2_camera_node-1] [INFO] [1797499782.166379361] [camera.camera]: Device USB type: 3.2
+[realsense2_camera_node-1] [INFO] [1797499782.166388435] [camera.camera]: Starting device RealSense D435I (Product ID: 0x0B3A)
+[realsense2_camera_node-1] [INFO] [1797499782.166422418] [camera.camera]: getParameters...
+[realsense2_camera_node-1] [WARN] [1797499782.166608647] [camera.camera]: For the 'unite_imu_method' param update to take effect, re-enable either gyro or accel stream.
+[realsense2_camera_node-1] [INFO] [1797499782.166634918] [camera.camera]: JSON file is not provided
+[realsense2_camera_node-1] [INFO] [1797499782.166641779] [camera.camera]: Device Name: RealSense D435I
+[realsense2_camera_node-1] [INFO] [1797499782.166647588] [camera.camera]: Device Serial No: 261222076604
+[realsense2_camera_node-1] [INFO] [1797499782.166653227] [camera.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+[realsense2_camera_node-1] [INFO] [1797499782.166660188] [camera.camera]: Device FW version: 5.17.3.10
+[realsense2_camera_node-1] [INFO] [1797499782.166665876] [camera.camera]: Device Product ID: 0x0B3A
+[realsense2_camera_node-1] [INFO] [1797499782.166671074] [camera.camera]: Sync Mode: Off
+[realsense2_camera_node-1] [WARN] [1797499782.292692046] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797499782.293062001] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797499782.298223050] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797499782.298664236] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797499782.298692339] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [INFO] [1797499782.304419648] [camera.camera]: Stopping Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797499782.304570523] [camera.camera]: Stopping Sensor: RGB Camera
+[realsense2_camera_node-1] [INFO] [1797499782.304584384] [camera.camera]: Stopping Sensor: Motion Module
+[realsense2_camera_node-1] [INFO] [1797499782.334224880] [camera.camera]: Starting Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797499782.349242064] [camera.camera]: Open profile: stream_type: Infra(1), Format: Y8, Width: 640, Height: 360, FPS: 30
+[realsense2_camera_node-1] [INFO] [1797499782.349274905] [camera.camera]: Open profile: stream_type: Infra(2), Format: Y8, Width: 640, Height: 360, FPS: 30
+[realsense2_camera_node-1] [INFO] [1797499782.349291641] [camera.camera]: Open profile: stream_type: Depth(0), Format: Z16, Width: 640, Height: 360, FPS: 30
+[realsense2_camera_node-1] [INFO] [1797499782.381203255] [camera.camera]: Starting Sensor: RGB Camera
+[realsense2_camera_node-1] [INFO] [1797499782.383430576] [camera.camera]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 360, FPS: 30
+[realsense2_camera_node-1] [INFO] [1797499782.397824922] [camera.camera]: Starting Sensor: Motion Module
+[realsense2_camera_node-1] [INFO] [1797499782.400117133] [camera.camera]: Open profile: stream_type: Accel(0)Format: MOTION_XYZ32F, FPS: 400
+[realsense2_camera_node-1] [INFO] [1797499782.400136804] [camera.camera]: Open profile: stream_type: Gyro(0)Format: MOTION_XYZ32F, FPS: 400
+[realsense2_camera_node-1] [WARN] [1797499782.401781409] [camera.camera]: frame's time domain is HARDWARE_CLOCK. Timestamps may reset periodically.
+[realsense2_camera_node-1] [INFO] [1797499782.408001794] [camera.camera]: RealSense Node Is Up!

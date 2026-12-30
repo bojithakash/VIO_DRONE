@@ -1,0 +1,26 @@
+Starting >>> vio_mapper
+--- stderr: vio_mapper
+/home/bojithakash68/vio_test/ws/src/vio_mapper/src/vio_mapper.cpp: In member function ‘void Mapper::onDepth(sensor_msgs::msg::Image_<std::allocator<void> >::SharedPtr)’:
+/home/bojithakash68/vio_test/ws/src/vio_mapper/src/vio_mapper.cpp:77:24: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+   77 |         if (vox_count_ < max_vox_ || voxels_.count(key(std::floor(pw.x() / vox_), std::floor(pw.y() / vox_), std::floor(pw.z() / vox_)))) {
+      |             ~~~~~~~~~~~^~~~~~~~~~
+---
+Finished <<< vio_mapper [15.0s]
+Starting >>> ov_msckf
+--- stderr: ov_msckf
+In file included from /home/bojithakash68/vio_test/ws/src/open_vins/ov_msckf/src/ros/ROS2Visualizer.cpp:22:
+/home/bojithakash68/vio_test/ws/src/open_vins/ov_msckf/src/ros/ROS2Visualizer.h:28:10: fatal error: image_transport/image_transport.h: No such file or directory
+   28 | #include <image_transport/image_transport.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/ov_msckf_lib.dir/build.make:230: CMakeFiles/ov_msckf_lib.dir/src/ros/ROS2Visualizer.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[1]: *** [CMakeFiles/Makefile2:145: CMakeFiles/ov_msckf_lib.dir/all] Error 2
+gmake: *** [Makefile:146: all] Error 2
+---
+Failed   <<< ov_msckf [2min 11s, exited with code 2]
+
+Summary: 1 package finished [2min 26s]
+  1 package failed: ov_msckf
+  2 packages had stderr output: ov_msckf vio_mapper
+  1 package not processed

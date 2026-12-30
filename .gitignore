@@ -1,0 +1,34 @@
+# Compiled output (rebuilt with colcon on each machine)
+/build/
+/install/
+/log/
+/vio_test/ws/build/
+/vio_test/ws/install/
+/vio_test/ws/log/
+
+# Files made while running
+/run/
+/sitl/run/
+/radxa_view/rviz.log
+
+# Recordings
+/vio_test/bags/
+*.db3
+*.mcap
+
+# Python and editor leftovers
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+*.swp
+*~
+
+# Packed copies
+*.tar.gz
+
+# Passwords and keys
+.env
+*.pem
+*.key

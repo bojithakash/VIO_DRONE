@@ -1,0 +1,92 @@
+camera: rear_camera
+status: SIMULATION
+serial_no: SIM-rear_camera
+date: null
+depth_scale: 0.001
+note: Generated from config/simulation.yaml by scripts/generate_camera_calibration.py.
+  The aligned depth is rendered at the colour pose, so it shares the colour intrinsics.
+streams:
+  depth:
+    width: 848
+    height: 480
+    fx: 446.803
+    fy: 446.803
+    cx: 424.0
+    cy: 240.0
+    distortion_model: plumb_bob
+    d:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    source: sim
+    rms_px: null
+  color:
+    width: 848
+    height: 480
+    fx: 616.924
+    fy: 616.924
+    cx: 424.0
+    cy: 240.0
+    distortion_model: plumb_bob
+    d:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    source: sim
+    rms_px: null
+  infra1:
+    width: 848
+    height: 480
+    fx: 446.803
+    fy: 446.803
+    cx: 424.0
+    cy: 240.0
+    distortion_model: plumb_bob
+    d:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    source: sim
+    rms_px: null
+  infra2:
+    width: 848
+    height: 480
+    fx: 446.803
+    fy: 446.803
+    cx: 424.0
+    cy: 240.0
+    distortion_model: plumb_bob
+    d:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    source: sim
+    rms_px: null
+  aligned_depth:
+    width: 848
+    height: 480
+    fx: 616.924
+    fy: 616.924
+    cx: 424.0
+    cy: 240.0
+    distortion_model: plumb_bob
+    d:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    source: sim
+    rms_px: null
+stereo_baseline_m: 0.05
+imu:
+  status: NOT_PRESENT
+  note: device has no IMU (D435); see config/drone_three.yaml camera_devices

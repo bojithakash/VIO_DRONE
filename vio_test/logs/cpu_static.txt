@@ -1,0 +1,13 @@
+    5s  realsense2_camera_node=  9.0%  run_subscribe_msckf= 32.6%  vio_guard= 41.6%  | stack= 83.2% of 1 core =  5.2% of 16 cores  RSS=   318 MB  T=58C  f=2577MHz
+   10s  realsense2_camera_node=  9.0%  run_subscribe_msckf= 31.0%  vio_guard= 40.2%  | stack= 80.2% of 1 core =  5.0% of 16 cores  RSS=   318 MB  T=57C  f=3104MHz
+   15s  realsense2_camera_node=  8.6%  run_subscribe_msckf= 31.4%  vio_guard= 41.4%  | stack= 81.4% of 1 core =  5.1% of 16 cores  RSS=   318 MB  T=57C  f=2261MHz
+   20s  realsense2_camera_node=  9.2%  run_subscribe_msckf= 31.4%  vio_guard= 40.8%  | stack= 81.4% of 1 core =  5.1% of 16 cores  RSS=   318 MB  T=57C  f=2857MHz
+   25s  realsense2_camera_node=  8.8%  run_subscribe_msckf= 31.2%  vio_guard= 40.8%  | stack= 80.8% of 1 core =  5.0% of 16 cores  RSS=   319 MB  T=58C  f=3151MHz
+   30s  realsense2_camera_node=  9.0%  run_subscribe_msckf= 30.8%  vio_guard= 40.6%  | stack= 80.4% of 1 core =  5.0% of 16 cores  RSS=   319 MB  T=57C  f=2216MHz
+   35s  realsense2_camera_node=  8.8%  run_subscribe_msckf= 31.2%  vio_guard= 40.6%  | stack= 80.6% of 1 core =  5.0% of 16 cores  RSS=   320 MB  T=57C  f=2439MHz
+   40s  realsense2_camera_node=  9.0%  run_subscribe_msckf= 31.4%  vio_guard= 40.8%  | stack= 81.2% of 1 core =  5.1% of 16 cores  RSS=   320 MB  T=57C  f=2754MHz
+   45s  realsense2_camera_node=  9.2%  run_subscribe_msckf= 31.2%  vio_guard= 40.8%  | stack= 81.2% of 1 core =  5.1% of 16 cores  RSS=   320 MB  T=56C  f=2784MHz
+   50s  realsense2_camera_node=  8.8%  run_subscribe_msckf= 31.6%  vio_guard= 41.0%  | stack= 81.4% of 1 core =  5.1% of 16 cores  RSS=   321 MB  T=56C  f=2424MHz
+   55s  realsense2_camera_node=  8.8%  run_subscribe_msckf= 32.0%  vio_guard= 41.0%  | stack= 81.8% of 1 core =  5.1% of 16 cores  RSS=   321 MB  T=55C  f=2906MHz
+   60s  realsense2_camera_node=  9.0%  run_subscribe_msckf= 31.8%  vio_guard= 40.6%  | stack= 81.4% of 1 core =  5.1% of 16 cores  RSS=   322 MB  T=55C  f=2501MHz
+MEAN stack CPU = 5.1% of the machine, peak 5.2%

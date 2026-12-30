@@ -1,0 +1,97 @@
+# drone_three – SIMULATION-ONLY settings (Gazebo Harmonic + PX4 SITL). Never loaded by the hardware launch.
+# Tags: [SPEC] user spec | [VENDOR] datasheet, re-verify | [ASSUMED] placeholder, replace by measurement | [SIM] simulator approximation
+
+isolation:                       # keeps this sim apart from other ROS/Gazebo/PX4 sims on the same PC
+  gz_partition: drone_three_sim
+  ros_domain_id: 42
+  px4_instance: 0                # XRCE agent UDP port = 8888 + instance, MAVLink offboard port = 14540 + instance
+  gz_model_instance_name: drone_three
+
+px4:
+  source_tree: ~/px4-sim/PX4-Autopilot      # PX4 v1.17.0, built for px4_sitl_default; never modified (overlay only)
+  sys_autostart: 22460                      # custom airframe id (not registered in the PX4 tree)
+  airframe_name: drone_three_f450
+  # Level 2 bring-up ONLY: GPS lets PX4 hold position so the platform can be validated before VIO exists.
+  # Level 4 turns this OFF and feeds EKF2 from VIO; a GPS-denied flight must never silently fall back to this.
+  bringup_gps_enabled: false
+  # EKF2 position/height/yaw source in SITL. external_vision: EKF2 fuses /fmu/in/vehicle_visual_odometry (ev_bridge), GPS/baro/mag fusion OFF.
+  # Until Level 4's VIO exists the ev_bridge input in SITL is Gazebo GROUND TRUTH (the same pose the map and planner use) - a STAND-IN, not VIO.
+  # gps: Level 2 bring-up (EKF2 drifts away from the map pose by up to ~0.7 m: the planner's path and the flown path then disagree).
+  ekf2_source: external_vision              # external_vision | gps
+
+# Propulsion: NO motor/propeller/battery data exists yet, so thrust is derived from ONE explicit assumption.
+# T_max_total = assumed_thrust_to_weight * m * g.  This is a placeholder, not a performance claim.
+propulsion:
+  assumed_thrust_to_weight: 2.0            # [ASSUMED]
+  max_rot_velocity_rad_s: 1000.0           # [ASSUMED] gz motor model upper bound (same convention as PX4's x500)
+  moment_constant: 0.016                   # [ASSUMED] x500 value (torque/thrust ratio)
+  time_constant_up_s: 0.0125               # [ASSUMED] x500 value
+  time_constant_down_s: 0.025              # [ASSUMED] x500 value
+  rotor_drag_coefficient: 8.06428e-05      # [ASSUMED] x500 value
+  rolling_moment_coefficient: 1.0e-06      # [ASSUMED] x500 value
+  rotor_velocity_slowdown_sim: 10          # PX4 gz convention (visual rotor speed / 10)
+  esc_min: 150                             # PX4 SIM_GZ_EC_MIN* (rad/s at idle)
+  esc_max: 1000                            # PX4 SIM_GZ_EC_MAX*
+
+physics:
+  max_step_size: 0.004                     # 250 Hz, same as PX4's worlds
+  real_time_factor: 1.0
+
+# D435i simulation settings. The real D435i colour/depth differ in FOV and the IR projector pattern is NOT simulated [SIM].
+d435i:
+  depth:        {width: 848, height: 480, fps: 30, hfov_deg: 87.0, near_m: 0.28, far_m: 10.0, noise_stddev_m: 0.01}   # [VENDOR] range/FOV; noise [ASSUMED] constant, real error grows ~ range^2
+  infra:        {width: 848, height: 480, fps: 30, hfov_deg: 87.0, noise_stddev: 0.007}                                # global-shutter stereo pair used by VIO
+  color:        {width: 848, height: 480, fps: 30, hfov_deg: 69.0, noise_stddev: 0.007}                                # [VENDOR] RGB FOV 69 deg
+  aligned_depth: {width: 848, height: 480, fps: 30, hfov_deg: 69.0, near_m: 0.28, far_m: 10.0, noise_stddev_m: 0.01}   # [SIM] second depth sensor rendered at the colour pose = depth aligned to colour
+  imu:          {rate_hz: 200}                                                                                          # [SIM] one combined accel+gyro stream; real D435i has separate rates
+  imu_noise:    {gyro_stddev_rad_s: 0.0008726646, accel_stddev_m_s2: 0.0065}                                          # [ASSUMED] same as PX4 IIM42653 sim values; NOT D435i BMI055 values
+
+downward_tof:
+  rate_hz: 30
+  min_range_m: 0.05                        # [ASSUMED] model TBD
+  max_range_m: 4.0                         # [ASSUMED]
+  noise_stddev_m: 0.01                     # [ASSUMED]
+
+# MB1242 ultrasonic (front_sonar, rear_sonar). Only range limits and rate come from the user's pasted product text: 20 cm - 765 cm, up to 40 Hz.
+# Everything else is [ASSUMED]: the datasheet/product page could not be read (HTTP 429), so beam width, noise and the below-minimum behaviour are UNVERIFIED.
+# [SIM] A Gazebo ray is a perfect pencil beam. Real ultrasound has a cone (wider than one ray), specular reflection off smooth/angled surfaces, soft-target
+# absorption and cross-talk. None of that is simulated, so a clean sim reading is NOT evidence the real sensor will see the same obstacle.
+ultrasonic:
+  rate_hz: 15                              # [SIM] the real sensor does up to 40 Hz [USER-TEXT]; each simulated sonar is a gpu_lidar render pass and 2 x 40 Hz starved the simulator (real-time factor ~0.04), so the simulation runs them at 15 Hz. The guard's stale limit is 0.3 s, so 15 Hz is enough
+  min_range_m: 0.20                        # [USER-TEXT] 20 cm
+  max_range_m: 7.65                        # [USER-TEXT] 765 cm
+  noise_stddev_m: 0.01                     # [ASSUMED]
+  field_of_view_rad: 0.35                  # [ASSUMED] ~20 deg full cone, placeholder for "narrowest detection field"; replace from the datasheet beam plot
+
+# Glass in simulation (explicit requirement: do not assume depth sees transparent surfaces correctly).
+glass:
+  visual_transparency: 0.85                # how see-through the panel looks to the RGB cameras
+  # MEASURED in Level 2 (tests/simulation/glass_depth_probe.py): Gazebo's depth camera treats glass as an OPAQUE surface (100 % of panel pixels
+  # read the glass distance, all 5 kinds). A real D435i returns missing / background / unstable depth on glass. Hiding glass from depth through
+  # visibility masks was tried and does NOT work (the depth camera ignores <visibility_mask>; works for RGB only - isolated test in the Level 2 notes).
+  # So a sim sensor-model node (glass_depth_emulator, ground-truth ray-cast of the known panels; simulator physics only, never seen by autonomy) post-processes depth:
+  #   invalid : pixels on glass become NaN (missing return) - the default; the case the spec asks to test
+  #   opaque  : stock Gazebo behaviour (depth sees glass as a wall) - optimistic, for comparison only
+  # NOT emulated: see-through (background depth through the glass), reflections, partial/unstable returns, glass at grazing angles.
+  depth_behaviour: invalid
+  tolerance_m: 0.10                        # a pixel is 'on glass' if the raw depth is within this of the panel plane (or beyond it)
+
+worlds:                          # spawn pose of the drone in each world (x, y, yaw[rad]); z comes from the landing-gear height
+  empty_room:      {spawn: [0.0, -2.5, 0.0]}
+  indoor_corridor: {spawn: [1.0, 0.0, 0.0]}
+  obstacle_course: {spawn: [-8.0, -1.0, 0.0]}
+  war_zone:        {spawn: [-14.5, 5.5, 0.0]}     # NW corner, facing +x; ruined buildings, sandbags, 4 soldiers + patrol jeep + 3 sweeping bars
+  tunnel_50m:      {spawn: [1.5, 0.0, 0.0]}      # tunnel x 0..50, 1.5 m clear width (|y| < 0.75), 2.0 m high; spawn at the entrance, facing +x
+  round_tunnel:    {spawn: [-3.0, 0.0, 0.0]}      # OUTSIDE the round tunnel (entrance at x=0, axis z=1.0 m, 1.5 m inner diameter), facing +x
+  round_tunnel_1p1m: {spawn: [-3.0, 0.0, 0.0]}    # [USER 2026-12-16] 1.1 m inner diameter round tunnel (FRAME=drone_three_560)
+  round_tunnel_1m: {spawn: [-3.0, 0.0, 0.0]}      # [USER 2026-12-16] same as round_tunnel but 1.0 m inner diameter (for FRAME=drone_three_560)
+  round_tunnel2:   {spawn: [-3.0, 0.0, 0.0]}      # OUTSIDE the 30 m straight round tunnel (entrance x=0, exit x=30, 1.5 m dia, axis z=1.0 m), facing +x
+  two_rooms:       {spawn: [-8.5, 0.0, 0.0]}      # room A, facing the passage (x -1 .. 3); the barrier in it is at x = 1.0, z 0.75 .. 1.35
+
+# World lighting/exposure. The simulated cameras have NO auto-exposure, so the scene must land inside the sensor's dynamic range. Measured: the first
+# worlds saturated the infrared images (mean 248/255) and VIO could not track. Targets for the infra images: mean 70-150, <2 % saturated pixels, std > 25.
+lighting:
+  intensity_scale: 0.4          # multiplies every light intensity in all worlds (relative zones are kept)
+  ambient_scale: 0.6            # multiplies the scene ambient colour
+  texture_gain: 0.85            # multiplies the procedural texture brightness
+  texture_contrast: 2.2         # multiplies texture blotch amplitude and speckle: VIO needs strong local gradients, not smooth paint

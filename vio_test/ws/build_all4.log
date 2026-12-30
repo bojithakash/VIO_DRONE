@@ -1,0 +1,6 @@
+Starting >>> ov_msckf
+Finished <<< ov_msckf [2min 11s]
+Starting >>> vio_bringup
+Finished <<< vio_bringup [1.12s]
+
+Summary: 2 packages finished [2min 12s]

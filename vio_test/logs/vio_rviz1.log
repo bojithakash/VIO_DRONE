@@ -1,0 +1,137 @@
+[INFO] [launch]: All log files can be found below /home/bojithakash68/.ros/log/2026-12-16-16-39-07-646997-bojithakash68-547123
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [realsense2_camera_node-1]: process started with pid [547126]
+[INFO] [run_subscribe_msckf-2]: process started with pid [547127]
+[INFO] [vio_guard-3]: process started with pid [547128]
+[INFO] [vio_mapper-4]: process started with pid [547129]
+[INFO] [rviz2-5]: process started with pid [547130]
+[realsense2_camera_node-1] [INFO] [1797419347.813220436] [camera.camera]: RealSense ROS v4.59.1
+[realsense2_camera_node-1] [INFO] [1797419347.813294913] [camera.camera]: Built with LibRealSense v2.59.1
+[realsense2_camera_node-1] [INFO] [1797419347.813303104] [camera.camera]: Running with LibRealSense v2.59.1
+[realsense2_camera_node-1]  16/12 16:39:07,813 WARNING [134312519251648] (context.cpp:42) No valid configuration file found at : /home/bojithakash68/.realsense-config.json loading defaults
+[run_subscribe_msckf-2] [32moverriding node [1m[32mverbosity[0m[32m with value from ROS!
+[run_subscribe_msckf-2] [0mSetting printing level to: WARNING
+[realsense2_camera_node-1] [INFO] [1797419348.015550930] [camera.camera]: Device with serial number 261222076604 was found.
+[realsense2_camera_node-1] 
+[realsense2_camera_node-1] [INFO] [1797419348.015610241] [camera.camera]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.
+[realsense2_camera_node-1] [INFO] [1797419348.015616490] [camera.camera]: Device with name RealSense D435I was found.
+[realsense2_camera_node-1] [INFO] [1797419348.015749231] [camera.camera]: Device with port number 2-2 was found.
+[realsense2_camera_node-1] [INFO] [1797419348.015758924] [camera.camera]: Device USB type: 3.2
+[realsense2_camera_node-1] [INFO] [1797419348.015765663] [camera.camera]: Starting device RealSense D435I (Product ID: 0x0B3A)
+[realsense2_camera_node-1] [INFO] [1797419348.015793291] [camera.camera]: getParameters...
+[realsense2_camera_node-1] [WARN] [1797419348.251187321] [camera.camera]: For the 'unite_imu_method' param update to take effect, re-enable either gyro or accel stream.
+[realsense2_camera_node-1] [INFO] [1797419348.251279246] [camera.camera]: JSON file is not provided
+[realsense2_camera_node-1] [INFO] [1797419348.251296710] [camera.camera]: Device Name: RealSense D435I
+[realsense2_camera_node-1] [INFO] [1797419348.251313593] [camera.camera]: Device Serial No: 261222076604
+[realsense2_camera_node-1] [INFO] [1797419348.251323847] [camera.camera]: Device physical port: /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-2/2-2:1.0/video4linux/video4
+[realsense2_camera_node-1] [INFO] [1797419348.251336023] [camera.camera]: Device FW version: 5.17.3.10
+[realsense2_camera_node-1] [INFO] [1797419348.251346267] [camera.camera]: Device Product ID: 0x0B3A
+[realsense2_camera_node-1] [INFO] [1797419348.251355740] [camera.camera]: Sync Mode: Off
+[realsense2_camera_node-1] [WARN] [1797419348.335366166] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797419348.335645967] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797419348.339562700] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797419348.339612368] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [INFO] [1797419348.343504297] [camera.camera]: Stopping Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797419348.343528150] [camera.camera]: Stopping Sensor: Motion Module
+[realsense2_camera_node-1] [INFO] [1797419348.375865344] [camera.camera]: Starting Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797419348.379308461] [camera.camera]: Open profile: stream_type: Infra(1), Format: Y8, Width: 640, Height: 360, FPS: 60
+[realsense2_camera_node-1] [INFO] [1797419348.379333535] [camera.camera]: Open profile: stream_type: Infra(2), Format: Y8, Width: 640, Height: 360, FPS: 60
+[realsense2_camera_node-1] [INFO] [1797419348.379340054] [camera.camera]: Open profile: stream_type: Depth(0), Format: Z16, Width: 640, Height: 360, FPS: 60
+[realsense2_camera_node-1] [INFO] [1797419348.412745976] [camera.camera]: Starting Sensor: Motion Module
+[realsense2_camera_node-1] [INFO] [1797419348.414282341] [camera.camera]: Open profile: stream_type: Accel(0)Format: MOTION_XYZ32F, FPS: 400
+[realsense2_camera_node-1] [INFO] [1797419348.414298493] [camera.camera]: Open profile: stream_type: Gyro(0)Format: MOTION_XYZ32F, FPS: 400
+[realsense2_camera_node-1] [INFO] [1797419348.421117666] [camera.camera]: RealSense Node Is Up!
+[realsense2_camera_node-1] [WARN] [1797419348.465571819] [camera.camera]: frame's time domain is HARDWARE_CLOCK. Timestamps may reset periodically.
+[rviz2-5] [INFO] [1797419348.488220446] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-5] [INFO] [1797419348.488309468] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-5] [INFO] [1797419348.513442093] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-5] [INFO] [1797419348.618489346] [rviz]: Subscribing to: /ov_msckf/points_slam
+[rviz2-5] 
+[rviz2-5] [INFO] [1797419348.619462194] [rviz]: Subscribing to: /vio/map_cloud
+[rviz2-5] 
+[rviz2-5] [INFO] [1797419348.659977153] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-5] [INFO] [1797419348.817463603] [rviz2]: Trying to create a map of size 400 x 400 using 1 swatches
+[rviz2-5] [ERROR] [1797419348.850844521] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-5] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-5]  GLSL link result : 
+[rviz2-5] active samplers with a different type refer to the same texture image unit
+[vio_guard-3] [WARN] [1797419350.067971791] [vio_guard]: VIO state INITIALIZING -> OK: tracking nominal
+[run_subscribe_msckf-2] [33m[init]: not enough feats to compute disp: 0,0 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,0 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[run_subscribe_msckf-2] [0m[33m[init]: not enough feats to compute disp: 0,31 < 15
+[vio_guard-3] [WARN] [1797419367.355603482] [vio_guard]: VIO state OK -> DEGRADED: only 4 tracked features
+[vio_guard-3] [WARN] [1797419368.157040975] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419368.189514748] [vio_guard]: VIO state OK -> DEGRADED: only 7 tracked features
+[vio_guard-3] [WARN] [1797419368.219492719] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419369.889746698] [vio_guard]: VIO state OK -> DEGRADED: only 7 tracked features
+[vio_guard-3] [WARN] [1797419370.393070116] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419370.430707747] [vio_guard]: VIO state OK -> DEGRADED: only 7 tracked features
+[vio_guard-3] [WARN] [1797419370.495613574] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419371.662516088] [vio_guard]: VIO state OK -> DEGRADED: only 5 tracked features
+[vio_guard-3] [WARN] [1797419372.100869834] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419372.499206285] [vio_guard]: VIO state OK -> DEGRADED: only 7 tracked features
+[vio_guard-3] [WARN] [1797419374.239422623] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419374.835124880] [vio_guard]: VIO state OK -> DEGRADED: only 7 tracked features
+[vio_guard-3] [WARN] [1797419375.636577454] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419457.487757280] [vio_guard]: VIO state OK -> LOST: non-finite estimate
+[vio_guard-3] [WARN] [1797419457.490302011] [vio_guard]: VIO state LOST -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419509.322034438] [vio_guard]: VIO state OK -> DEGRADED: only 7 tracked features
+[vio_guard-3] [WARN] [1797419509.457019212] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419509.594515453] [vio_guard]: VIO state OK -> DEGRADED: only 6 tracked features
+[vio_guard-3] [WARN] [1797419509.661832895] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419510.594026602] [vio_guard]: VIO state OK -> DEGRADED: only 5 tracked features
+[vio_guard-3] [WARN] [1797419511.026899567] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[vio_guard-3] [WARN] [1797419511.264028929] [vio_guard]: VIO state OK -> DEGRADED: only 3 tracked features
+[vio_guard-3] [WARN] [1797419512.296438739] [vio_guard]: VIO state DEGRADED -> LOST: visual starvation: 1 features while moving for 1.00 s
+[vio_guard-3] [WARN] [1797419512.608932885] [vio_guard]: VIO state LOST -> DEGRADED: only 3 tracked features
+[vio_guard-3] [WARN] [1797419513.914264617] [vio_guard]: VIO state DEGRADED -> OK: tracking nominal
+[run_subscribe_msckf-2] [0m[33mPropagator::select_imu_readings(): Zero DT between IMU reading 4 and 5, removing it!
+[run_subscribe_msckf-2] [0m[33mPropagator::select_imu_readings(): Zero DT between IMU reading 4 and 5, removing it!
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [rviz2-5]: sending signal 'SIGINT' to process[rviz2-5]
+[INFO] [vio_mapper-4]: sending signal 'SIGINT' to process[vio_mapper-4]
+[INFO] [vio_guard-3]: sending signal 'SIGINT' to process[vio_guard-3]
+[INFO] [run_subscribe_msckf-2]: sending signal 'SIGINT' to process[run_subscribe_msckf-2]
+[INFO] [realsense2_camera_node-1]: sending signal 'SIGINT' to process[realsense2_camera_node-1]
+[rviz2-5] [INFO] [1797419564.056117280] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[vio_mapper-4] [INFO] [1797419564.056624097] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[vio_guard-3] [INFO] [1797419564.057122488] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[run_subscribe_msckf-2] [INFO] [1797419564.057685068] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[realsense2_camera_node-1] [INFO] [1797419564.058224291] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[realsense2_camera_node-1] [INFO] [1797419564.058932403] [camera.camera]: Stop Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797419564.059023486] [camera.camera]: Close Sensor. 
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[run_subscribe_msckf-2] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[run_subscribe_msckf-2]          at line 127 in ./src/class_loader.cpp
+[realsense2_camera_node-1] [INFO] [1797419564.062033591] [camera.camera]: Close Sensor - Done. 
+[realsense2_camera_node-1] [INFO] [1797419564.062054222] [camera.camera]: Stop Sensor: Motion Module
+[realsense2_camera_node-1] [INFO] [1797419564.062452452] [camera.camera]: Close Sensor. 
+[run_subscribe_msckf-2] terminate called after throwing an instance of 'std::system_error'
+[run_subscribe_msckf-2]   what():  Invalid argument
+[INFO] [vio_guard-3]: process has finished cleanly [pid 547128]
+[INFO] [vio_mapper-4]: process has finished cleanly [pid 547129]
+[INFO] [rviz2-5]: process has finished cleanly [pid 547130]
+[realsense2_camera_node-1] [INFO] [1797419564.515702130] [camera.camera]: Close Sensor - Done. 
+[ERROR] [run_subscribe_msckf-2]: process has died [pid 547127, exit code -6, cmd '/home/bojithakash68/vio_test/ws/install/ov_msckf/lib/ov_msckf/run_subscribe_msckf --ros-args -r __ns:=/ov_msckf --params-file /tmp/launch_params_cslgd9qc'].
+[run_subscribe_msckf-2] [0m
+[INFO] [realsense2_camera_node-1]: process has finished cleanly [pid 547126]

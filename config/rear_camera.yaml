@@ -1,0 +1,102 @@
+# rear_camera - Level 3 camera configuration. Independent of the other camera: nothing here references the other camera's values.
+# Tags: [SPEC] user spec | [VENDOR] datasheet | [ASSUMED] placeholder, replace by measurement on the real hardware | [REQUIRED-HW] must be filled for the real drone
+rear_camera:
+  # --- roles (spec) ---
+  enabled: true
+  primary_vio: false
+  mapping_enabled: true
+  obstacle_detection: true
+  glass_detection: true
+  orientation: backward           # [SPEC] informational; the authoritative value is in camera_extrinsics.yaml
+  device: D435                    # [USER 2026-11-10] D435 = no IMU (single source: drone_three.yaml camera_devices)
+
+  # --- identity: topics, frames, calibration, extrinsics (all separate per camera) ---
+  topics:                                   # ROS names; the same in simulation (ros_gz_bridge + sensor model) and on hardware (realsense2_camera)
+    color: /rear_camera/color/image_raw
+    color_info: /rear_camera/color/camera_info
+    depth: /rear_camera/depth/image_rect_raw
+    depth_info: /rear_camera/depth/camera_info
+    aligned_depth: /rear_camera/aligned_depth_to_color/image_raw
+    aligned_depth_info: /rear_camera/aligned_depth_to_color/camera_info
+    infra1: /rear_camera/infra1/image_rect_raw
+    infra2: /rear_camera/infra2/image_rect_raw
+    health: /rear_camera/health
+  frames:                                   # TF frames; mount pose comes from config/camera_extrinsics.yaml via the URDF (never hard-coded here)
+    link: rear_camera_link
+    color_optical: rear_camera_color_optical_frame
+    depth_optical: rear_camera_depth_optical_frame
+    infra1_optical: rear_camera_infra1_optical_frame
+    infra2_optical: rear_camera_infra2_optical_frame
+  extrinsics_key: rear_camera                    # entry in config/camera_extrinsics.yaml
+  calibration_file_sim: calibration/rear_camera_sim.yaml
+  calibration_file_hw: calibration/rear_camera_hw.yaml
+  depth_scale_m_per_unit: 0.001             # [VENDOR] D435 Z16 default (1 mm). Per camera: the real value is read from the device and must be recorded in the calibration file
+  timestamp_domain: ros_time                # realsense2_camera stamps frames in ROS time (global time) - keep; do not mix with system time on hardware
+
+  # --- hardware driver (realsense2_camera 4.58.x argument names, verified against the installed rs_launch.py by tests) ---
+  driver:
+    camera_name: rear_camera
+    camera_namespace: ''                    # empty => topics are /rear_camera/...  (spec names)
+    serial_no: ''                           # [REQUIRED-HW] e.g. _123456789012 (leading underscore makes it a string); launch REFUSES to start if empty
+    usb_port_id: ''
+    initial_reset: false
+    enable_color: true
+    rgb_camera.color_profile: '640,480,30'
+    rgb_camera.color_format: RGB8
+    enable_depth: true
+    depth_module.depth_profile: '848,480,30'
+    depth_module.depth_format: Z16
+    enable_infra1: false
+    enable_infra2: false
+    depth_module.infra_profile: '848,480,30'
+    depth_module.infra1_format: Y8
+    depth_module.infra2_format: Y8
+    depth_module.enable_auto_exposure: true
+    rgb_camera.enable_auto_exposure: true
+    align_depth.enable: true                # publishes aligned_depth_to_color
+    enable_gyro: false                      # D435 has no IMU
+    enable_accel: false
+    enable_sync: false
+    publish_tf: true                        # the driver publishes its INTERNAL frames; hardware URDF uses include_camera_internal_frames:=false
+    tf_publish_rate: 0.0
+    base_frame_id: link                     # => rear_camera_link, the frame our URDF already defines
+    reconnect_timeout: 6.0                  # driver retries every 6 s after a USB disconnect
+    wait_for_device_timeout: -1.0           # wait forever at boot; our health node reports LOST meanwhile
+    diagnostics_period: 1.0
+    pointcloud.enable: false                # clouds are built by our own mapping nodes from depth + calibrated TF (Level 5)
+    log_level: info
+  respawn: true                             # restart the driver process if it dies
+  respawn_delay_s: 2.0
+
+  # --- hardware stream profile used for the USB bandwidth budget (must match driver profiles above) ---
+  streams_hw:
+    - {name: depth,  enabled: true, width: 848, height: 480, fps: 30, format: Z16}
+    - {name: color,  enabled: true, width: 640, height: 480, fps: 30, format: YUYV}
+    - {name: infra1, enabled: false, width: 848, height: 480, fps: 30, format: Y8}
+    - {name: infra2, enabled: false, width: 848, height: 480, fps: 30, format: Y8}
+
+  # --- sync + health node (camera_sync_node), thresholds in node-clock seconds (simulation time in simulation) ---
+  health:
+    color_fps: 15.0   # [sim speed] sim cameras render at 15 Hz; hardware at 30 fps still passes (ratio >= min_fps_ratio)
+    depth_fps: 15.0   # [sim speed] sim cameras render at 15 Hz; hardware at 30 fps still passes (ratio >= min_fps_ratio)
+    imu_required: false                    # D435: no IMU stream exists (no imu topic is configured, none is monitored)
+    sync_depth_stream: aligned_depth        # which depth stream is matched to colour: aligned_depth | depth
+    sync_slop_s: 0.02                       # approximate-time match window colour<->depth
+    stale_timeout_s: 1.5   # [sim speed] sim frames arrive in bursts when the GPU is loaded
+    lost_timeout_s: 8.0   # [sim speed] was 2.0: a loaded sim paused >2 s of sim time and the drone landed (CAMERA_FAILURE)
+    startup_timeout_s: 8.0
+    recovery_hold_s: 2.0
+    min_fps_ratio: 0.8
+    fps_window_s: 2.0
+    drop_window_s: 5.0
+    max_drops_in_window: 30
+    min_valid_depth_fraction: 0.05          # below this the depth image is nearly empty (lens covered / blind); glass can lower it locally, not globally
+    max_sync_skew_s: 0.02
+    require_pairs: true                     # both streams flowing but no matched pair for pair_timeout_s => DEGRADED (not synchronised)
+    pair_timeout_s: 1.0
+    max_latency_diff_s: 0.05                # colour vs depth (arrival - stamp) may differ by this much; larger = stamps disagree about capture time
+    max_stamp_future_s: 0.1
+    max_stamp_age_s: 1.0
+    anomaly_window_s: 5.0
+    report_rate_hz: 10.0
+    depth_sample_stride: 8                  # valid-depth fraction is measured on every 8th pixel in each axis (cheap on the ARM board)

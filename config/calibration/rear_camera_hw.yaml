@@ -1,0 +1,58 @@
+camera: rear_camera
+status: UNCALIBRATED
+serial_no: ''
+date: null
+depth_scale: 0.001
+note: TEMPLATE for the real camera. Fill from the device (rs-enumerate-devices -c),
+  then verify (reprojection RMS) per docs/SENSOR_CALIBRATION.md. FACTORY_ONLY = device
+  values read, not verified; VERIFIED needs rms_px for every stream and a VERIFIED
+  IMU section.
+streams:
+  depth:
+    width: 848
+    height: 480
+    fx: null
+    fy: null
+    cx: null
+    cy: null
+    distortion_model: plumb_bob
+    d: null
+    source: none
+    rms_px: null
+  color:
+    width: 640
+    height: 480
+    fx: null
+    fy: null
+    cx: null
+    cy: null
+    distortion_model: plumb_bob
+    d: null
+    source: none
+    rms_px: null
+  infra1:
+    width: 848
+    height: 480
+    fx: null
+    fy: null
+    cx: null
+    cy: null
+    distortion_model: plumb_bob
+    d: null
+    source: none
+    rms_px: null
+  infra2:
+    width: 848
+    height: 480
+    fx: null
+    fy: null
+    cx: null
+    cy: null
+    distortion_model: plumb_bob
+    d: null
+    source: none
+    rms_px: null
+stereo_baseline_m: null
+imu:
+  status: NOT_PRESENT
+  note: device has no IMU (D435); see config/drone_three.yaml camera_devices

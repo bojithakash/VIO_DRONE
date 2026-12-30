@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(vio_bringup)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch config rviz DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/gen_calibration.py scripts/run_vio.sh scripts/run_dual.sh scripts/stop_vio.sh DESTINATION lib/${PROJECT_NAME})
+ament_package()

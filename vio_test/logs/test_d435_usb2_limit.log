@@ -1,0 +1,36 @@
+[INFO] [launch]: All log files can be found below /home/bojithakash68/.ros/log/2026-12-17-15-01-47-461023-bojithakash68-296777
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [realsense2_camera_node-1]: process started with pid [296781]
+[realsense2_camera_node-1] [INFO] [1797499907.614478272] [camera2.camera2]: RealSense ROS v4.59.1
+[realsense2_camera_node-1] [INFO] [1797499907.614543723] [camera2.camera2]: Built with LibRealSense v2.59.1
+[realsense2_camera_node-1] [INFO] [1797499907.614550404] [camera2.camera2]: Running with LibRealSense v2.59.1
+[realsense2_camera_node-1] [INFO] [1797499907.842231022] [camera2.camera2]: Device with serial number 261222076604 was found.
+[realsense2_camera_node-1] 
+[realsense2_camera_node-1] [INFO] [1797499907.842290825] [camera2.camera2]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.3/usb2/2-2/2-2:1.0/video4linux/video4 was found.
+[realsense2_camera_node-1] [INFO] [1797499907.842297114] [camera2.camera2]: Device with name RealSense D435I was found.
+[realsense2_camera_node-1] [INFO] [1797499907.842467938] [camera2.camera2]: Device with port number 2-2 was found.
+[realsense2_camera_node-1] [INFO] [1797499907.852806631] [camera2.camera2]: Device with serial number 830112070107 was found.
+[realsense2_camera_node-1] 
+[realsense2_camera_node-1] [INFO] [1797499907.852836958] [camera2.camera2]: Device with physical ID /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.4/usb3/3-2/3-2:1.0/video4linux/video10 was found.
+[realsense2_camera_node-1] [INFO] [1797499907.852846162] [camera2.camera2]: Device with name RealSense D435 was found.
+[realsense2_camera_node-1] [INFO] [1797499907.852994331] [camera2.camera2]: Device with port number 3-2 was found.
+[realsense2_camera_node-1] [INFO] [1797499907.853003665] [camera2.camera2]: Device USB type: 2.1
+[realsense2_camera_node-1] [WARN] [1797499907.853008162] [camera2.camera2]: Device 830112070107 is connected using a 2.1 port. Reduced performance is expected.
+[realsense2_camera_node-1] [INFO] [1797499907.853015644] [camera2.camera2]: Starting device RealSense D435 (Product ID: 0x0B07)
+[realsense2_camera_node-1] [INFO] [1797499907.853037187] [camera2.camera2]: getParameters...
+[realsense2_camera_node-1] [INFO] [1797499907.853248824] [camera2.camera2]: JSON file is not provided
+[realsense2_camera_node-1] [INFO] [1797499907.853257658] [camera2.camera2]: Device Name: RealSense D435
+[realsense2_camera_node-1] [INFO] [1797499907.853262055] [camera2.camera2]: Device Serial No: 830112070107
+[realsense2_camera_node-1] [INFO] [1797499907.853267173] [camera2.camera2]: Device physical port: /sys/devices/pci0000:00/0000:00:08.1/0000:04:00.4/usb3/3-2/3-2:1.0/video4linux/video10
+[realsense2_camera_node-1] [INFO] [1797499907.853275976] [camera2.camera2]: Device FW version: 5.17.0.10
+[realsense2_camera_node-1] [INFO] [1797499907.853281535] [camera2.camera2]: Device Product ID: 0x0B07
+[realsense2_camera_node-1] [INFO] [1797499907.853286372] [camera2.camera2]: Sync Mode: Off
+[realsense2_camera_node-1] [WARN] [1797499907.983805530] [camera2.camera2]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1797499907.986117694] [camera2.camera2]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [INFO] [1797499908.051547129] [camera2.camera2]: Stopping Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797499908.051617969] [camera2.camera2]: Stopping Sensor: RGB Camera
+[realsense2_camera_node-1] [INFO] [1797499908.071035065] [camera2.camera2]: Starting Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1797499908.079618133] [camera2.camera2]: Open profile: stream_type: Depth(0), Format: Z16, Width: 640, Height: 360, FPS: 30
+[realsense2_camera_node-1] [INFO] [1797499908.112666921] [camera2.camera2]: Starting Sensor: RGB Camera
+[realsense2_camera_node-1] [INFO] [1797499908.118892946] [camera2.camera2]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30
+[realsense2_camera_node-1] [INFO] [1797499908.126458891] [camera2.camera2]: RealSense Node Is Up!

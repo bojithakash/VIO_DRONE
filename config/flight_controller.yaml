@@ -1,0 +1,76 @@
+# Level 11 - PX4 bridge, setpoint generation and mission state machine.   Tags: [SPEC] user spec | [ASSUMED] placeholder, replace by measurement | [SIM] simulation only
+# PX4 keeps attitude/rate control and the flight-critical failsafes; nothing here commands motors.
+px4_bridge:
+  topics:                               # PX4 v1.17 publishes VERSIONED topics (MESSAGE_VERSION=1 => '_v1' suffix, same ROS type). Verified from the PX4 log ('created rt/fmu/out/vehicle_status_v1 data writer'). Re-check on a PX4 upgrade.
+    vehicle_status: /fmu/out/vehicle_status_v1
+    vehicle_local_position: /fmu/out/vehicle_local_position_v1
+    battery_status: /fmu/out/battery_status_v1
+    vehicle_land_detected: /fmu/out/vehicle_land_detected
+  stream_hz: 20.0                       # OffboardControlMode + TrajectorySetpoint (PX4 needs > 2 Hz; offboard is lost after COM_OF_LOSS_T)
+  status_hz: 10.0
+  px4_state_stale_s: 0.5                # vehicle_local_position (50 Hz) older than this => px4_connected false
+  px4_status_stale_s: 1.5               # vehicle_status is published at only 2 Hz (measured: 0.504 s sim period; land_detected 5 Hz): a limit of 0.5 s flickered 'disconnected' and caused a false OFFBOARD_LOSS
+  command_stale_s: 1.0                  # no FlightCommand for this long => autonomy-loss watchdog: brake and hold
+  autonomy_loss_land_s: 5.0             # ... and land if it stays lost this long (mission manager / autonomy computer failure)
+  trajectory_max_age_s: 0.3             # a LocalTrajectory older than this is not followed: brake-and-hold
+  lookahead_s: 0.10                     # setpoint is sampled this far ahead of 'now' (control/tracking latency) [ASSUMED]
+  # [2026-11-10] smooth flight: the MPPI acceleration changed ~1.2 m/s^2 RMS between cycles and PX4 pitched back and forth with it (log 08_53_07).
+  acc_feedforward_gain: 0.5             # half of the planned acceleration as feed-forward; PX4 tracks position + velocity for the rest
+  acc_feedforward_tau_s: 0.3            # low-pass of the feed-forward
+  max_jerk_m_s3: 4.0                    # feed-forward may change at most 4 m/s^2 per second (~2.3 deg of tilt per 0.1 s)
+  takeoff_climb_rate_m_s: 0.6           # [ASSUMED] conservative
+  takeoff_tolerance_m: 0.15
+  arm_retry_s: 1.0
+  arm_max_attempts: 5
+  land_retry_s: 2.0
+  frame_residual_limit_m: 0.5           # map vs PX4 local position disagreement beyond this => brake-and-hold + report (never fly on inconsistent frames)
+  align_when_landed_only: true          # the map<->PX4 alignment is fitted on the ground and then FROZEN (re-fitting in flight would hide drift)
+  sonar_guard:                          # [USER 2026-11-27] front/rear MB1242: stop before glass. Independent of VIO, map, planner and glass detection (see sonar_guard.py)
+    enabled: false                      # [USER 2026-12-04 "turn off the ultrasonic"] was true. false = loud error at start; the drone then has NO stop before glass the depth cameras miss
+    nose_extent_m: 0.18                 # [derived] front propeller tip x (0.184 + 0.127 = 0.311 m) - sonar x 0.135 m; rear is symmetric. A test checks it against the config
+    margin_m: 0.25                      # [USER 2026-11-27] anything within 25 cm of the propeller tips (18 cm + 25 cm = 43 cm of sonar range) => brake + reroute
+    reaction_s: 0.25                    # [ASSUMED] same as navigation.yaml reaction_time_s
+    decel_m_s2: 1.0                     # [ASSUMED] conservative; SITL autopilot achieved ~1.1-1.5
+    hysteresis_m: 0.30                  # release above (zero-speed trip distance + this); only used when latch: true
+    min_closing_m_s: 0.05
+    stale_s: 0.30                       # sonar older than this is unknown (the real sensor ranges at <= 40 Hz)
+    blind_speed_m_s: 0.30               # moving toward a side whose sonar is stale/faulty faster than this => stop
+    require_sensors: true               # a missing sonar is a stop condition, never silently ignored
+    speed_terms: false                  # [USER 2026-11-27 'no hesitation'] fixed trip distance, not speed-dependent: the long 0.9-1.8 m early holds are gone. LIMIT: cannot stop a fast approach
+    latch: false                        # [USER 2026-11-27] no latched hold: the planner routes around the sonar obstacle and the drone keeps going to the goal
+  limits:                               # last-line envelope clamp on every setpoint; planner values are tighter. [ASSUMED] same placeholders as navigation.yaml
+    max_horizontal_speed: 1.2          # [USER 2026-11-11 faster] was 2.0
+    max_vertical_speed: 1.0
+    max_acceleration: 1.5
+    max_yaw_rate: 1.5
+    max_lead_m: 2.5                     # position setpoint is never further than this from the vehicle (a corrupt trajectory cannot teleport the setpoint)
+    brake_deceleration: 3.0             # used to compute the brake-and-hold point
+    min_hold_z_m: 0.7                   # map z floor of every airborne brake-and-hold point: above navigation z_min_m (0.5) + a planning cell, so the planner can start again [ASSUMED]
+
+mission:
+  rate_hz: 10.0
+  takeoff_altitude_m: 1.0               # [ASSUMED] inside the planner flight band 0.5-2.5 m
+  goal_altitude_m: 1.0                  # RViz 2D Goal Pose has no height: every goal from /goal_pose is flown at this height
+  autostart_on_goal: false              # true: a goal on /goal_pose also requests the mission start (arms and takes off). SITL stack enables it; keep false on hardware
+  require_vio: true                     # Level 4 incomplete: false => localization comes from PX4 EKF2 (bring-up GPS) and the state says so. true => no VIO status = no flight.
+  vio_status_stale_s: 1.0
+  vio_status_topic: /vio_adapter/status   # [drone_1.5.2] vio_guard's /vio/status is a JSON String; drone152_bringup/vio_adapter converts it to VioStatus here
+  camera_health_stale_s: 10.0            # CameraHealth is a low-rate event stream: silent longer than this counts as LOST (a dead driver must not look healthy)
+  require_rear_camera: false            # rear loss only slows (governor); front loss is a failure. true => rear loss is also CAMERA_FAILURE
+  sensor_init_timeout_s: 60.0
+  loc_init_timeout_s: 60.0
+  map_init_timeout_s: 60.0
+  map_max_age_s: 2.0
+  arm_timeout_s: 15.0
+  takeoff_timeout_s: 40.0
+  goal_dwell_s: 2.0                     # hover time in GOAL_REACHED before landing
+  land_after_goal: false                # false: hover at the goal and fly to the next goal (RViz click); land after goal_idle_timeout_s with no new goal
+  goal_idle_timeout_s: 120.0
+  failure_hover_s: 4.0                  # VIO_FAILURE / CAMERA_FAILURE in the air: hover this long waiting for recovery, then land
+  recovery_hold_s: 1.0                  # the condition must stay good this long before a failure state is left
+  hazard_timeout_s: 30.0                # OBSTACLE_AVOIDANCE / COLLISION_RISK / GLASS_DETECTED longer than this => land (no endless loitering)
+  offboard_loss_dwell_s: 0.5
+  glass_reason: glass_suspected         # governor cap reason that maps to GLASS_DETECTED
+  collision_level_for_state: 3          # CollisionRisk.level >= this => COLLISION_RISK (3 = HIGH)
+  battery_critical: 0.15                # remaining fraction => EMERGENCY_LANDING
+  hold_arm_until_start: true            # stay in PRE_FLIGHT_CHECK until a start request arrives (/mission/start): never take off just because checks pass

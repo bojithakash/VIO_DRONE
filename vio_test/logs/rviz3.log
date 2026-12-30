@@ -1,0 +1,22 @@
+[INFO] [1797420427.721995981] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1797420427.722135149] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1797420427.739653777] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1797420427.810747884] [rviz]: Subscribing to: /ov_msckf/points_slam
+
+[INFO] [1797420427.811267303] [rviz]: Subscribing to: /ov_msckf/points_slam
+
+[INFO] [1797420427.812384158] [rviz]: Subscribing to: /vio/map_cloud
+
+[INFO] [1797420427.812808093] [rviz]: Subscribing to: /vio/map_cloud
+
+[INFO] [1797420427.824350298] [rviz]: Subscribing to: /ov_msckf/points_slam
+
+[INFO] [1797420427.825171720] [rviz]: Subscribing to: /vio/map_cloud
+
+[INFO] [1797420427.865610629] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1797420427.903582741] [rviz2]: Trying to create a map of size 600 x 600 using 1 swatches
+[ERROR] [1797420427.923204940] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+rviz/glsl120/indexed_8bit_image.frag
+ GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[INFO] [1797420621.865087262] [rclcpp]: signal_handler(SIGINT/SIGTERM)
